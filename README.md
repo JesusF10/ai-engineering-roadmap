@@ -44,3 +44,5 @@ Use the Tasks page to filter by status, priority, milestone, or project. The URL
 Each project is developed in its own GitHub repository, which may be under a different account. The project page here tracks objectives, deliverables, and progress. Set `repository_url` in the project record once the repository exists so readers can find the source code.
 
 When adding a project to `data/projects.json`, add a Markdown page under `content/projects/` named after its ID, such as `P1.md`. Set `extra.project_id` to that ID and give the page a lowercase slug. Keep the project information in the JSON record.
+
+For branch and commit conventions, see [DEVELOPMET.md](DEVELOPMET.md). Project changes are recorded in [CHANGELOG.md](CHANGELOG.md).
