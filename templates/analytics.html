@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% import "macros/analytics.html" as chart %}
+{% import "macros/learning.html" as learning %}
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
+{% block main %}
+{% set analytics = load_data(path="data/generated/analytics.json") %}
+{% set roadmap_url = get_url(path="@/roadmap/_index.md") %}
+
+<h1>{{ section.title }}</h1>
+<div class="mt-8 grid gap-5 sm:grid-cols-2">
+  <section class="panel">
+    <h2 class="mb-3">Demonstrated competencies</h2>
+    {{ chart::progress(value=analytics.competencies, label="Demonstrated competencies", empty="No competencies registered.") }}
+  </section>
+  <section class="panel">
+    <h2 class="mb-3">Tasks completed</h2>
+    {{ chart::progress(value=analytics.tasks, label="Completed tasks", empty="No actionable tasks registered.") }}
+  </section>
+</div>
+
+<div class="mt-5 grid gap-5 lg:grid-cols-2">
+  <section class="panel">
+    <h2>Competency statuses</h2>
+    {% if analytics.competencies.total > 0 %}
+    <dl class="mt-3 divide-y divide-line">
+      {% for entry in analytics.competency_statuses %}
+      <div class="flex items-center justify-between gap-4 py-2">
+        <dt>{{ learning::status(value=entry.status) }}</dt>
+        <dd class="font-mono text-sm text-muted">{{ entry.count }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+    {% else %}
+    <p class="mt-3 text-secondary">No competencies registered.</p>
+    {% endif %}
+  </section>
+  <section class="panel">
+    <h2>Recent evidence of competency</h2>
+    <ul class="mt-3 divide-y divide-line">
+      {% for item in analytics.recent_evidence %}
+      <li class="py-3">
+        <a class="font-medium" href="{{ roadmap_url }}#{{ item.competency_id }}">{{ item.competency_title }}</a>
+        <p class="mt-1 text-sm text-muted">
+          <time datetime="{{ item.recorded_on }}">{{ item.recorded_on }}</time> ·
+          <a href="{{ item.evidence_url }}">{{ item.evidence_title }}</a>
+        </p>
+      </li>
+      {% else %}
+      <li class="py-2 text-secondary">No competencies have been demonstrated yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Progress by milestone</h2>
+    <ul class="mt-3 divide-y divide-line">
+      {% for milestone in analytics.milestones %}
+      <li class="grid gap-2 py-3">
+        <a class="font-medium" href="{{ roadmap_url }}#{{ milestone.id }}">{{ milestone.title }}</a>
+        {{ chart::progress(value=milestone.competencies, label=milestone.title ~ " demonstrated competencies", empty="No competencies registered.") }}
+        <p class="text-sm text-muted">Tasks completed · {{ milestone.completed_tasks }}</p>
+      </li>
+      {% else %}
+      <li class="py-2 text-secondary">No milestones registered.</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="panel">
+    <h2>Project deliverables</h2>
+    <ul class="mt-3 divide-y divide-line">
+      {% for project in analytics.projects %}
+      <li class="grid gap-2 py-3">
+        <a class="font-medium" href="{{ get_url(path="@/projects/" ~ project.id ~ ".md") }}">{{ project.title }}</a>
+        {{ chart::progress(value=project.deliverables, label=project.title ~ " completed deliverables", empty="No deliverables defined.") }}
+      </li>
+      {% else %}
+      <li class="py-2 text-secondary">No projects registered.</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Activity calendar</h2>
+    {% if analytics.activity_calendar %}
+    {% set calendar = analytics.activity_calendar %}
+    <p class="mt-2 text-secondary">Latest month with recorded activity · <time datetime="{{ calendar.month }}">{{ calendar.month }}</time></p>
+    <p class="mt-1 text-sm text-muted">Highlighted days have task completions or recorded evidence.</p>
+    <div class="mt-4 grid grid-cols-7 gap-1 text-center text-xs text-muted" aria-hidden="true">
+      <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+    </div>
+    <ol class="mt-1 grid grid-cols-7 gap-1 text-center">
+      {% for blank in range(end=calendar.leading_days) %}
+      <li aria-hidden="true"></li>
+      {% endfor %}
+      {% for day in calendar.days %}
+      {% set logged = day.activity.completed_tasks or day.activity.evidence_records %}
+      <li class="rounded border border-line p-1 text-xs {% if logged %}bg-canvas font-semibold text-accent{% else %}text-muted{% endif %}">
+        <time datetime="{{ day.date }}"><span aria-hidden="true">{{ day.day }}</span><span class="sr-only">{{ day.date }}</span></time>
+        {% if logged %}
+        <span class="block" aria-hidden="true">{{ day.activity.completed_tasks + day.activity.evidence_records }}</span>
+        <span class="sr-only">Completed tasks {{ day.activity.completed_tasks }}, evidence records {{ day.activity.evidence_records }}</span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="mt-3 text-secondary">No task completions or evidence have been recorded yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>Monthly history</h2>
+    {% if analytics.monthly_history | length %}
+    <table class="mt-3 w-full table-fixed text-left text-sm">
+      <thead class="text-muted">
+        <tr>
+          <th class="py-2" scope="col">Month</th>
+          <th class="py-2" scope="col">Tasks completed</th>
+          <th class="py-2" scope="col">Journal entries</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-line font-mono">
+        {% for month in analytics.monthly_history %}
+        <tr>
+          <th class="py-2 font-medium" scope="row"><time datetime="{{ month.month }}">{{ month.month }}</time></th>
+          <td class="py-2">{{ month.completed_tasks }}</td>
+          <td class="py-2">{{ month.journal_entries }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="mt-3 text-secondary">No task completions or journal entries have been recorded yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock main %}

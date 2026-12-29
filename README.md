@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:1111. The preview validates the records and compiles the frontend assets at startup. After editing Tailwind or TypeScript sources, run `npm run build:assets` in another terminal.
+Open http://127.0.0.1:1111. The preview validates the records, generates analytics, and compiles the frontend assets at startup. After editing Tailwind or TypeScript sources, run `npm run build:assets` in another terminal. Run `npm run analytics` after editing learning records to refresh the snapshot.
 
 ```sh
 cargo run --locked --bin journey -- validate
@@ -21,7 +21,7 @@ cargo clippy --locked --workspace --all-targets -- -D warnings
 npm run build
 ```
 
-The production build validates records, compiles CSS and JavaScript, and writes the site to `public/`. Use `npm run build -- --base-url https://example.com/subpath` to verify a different hosting path.
+The production build validates records, generates `data/generated/analytics.json`, compiles CSS and JavaScript, and writes the site to `public/`. Use `npm run build -- --base-url https://example.com/subpath` to verify a different hosting path.
 
 ## Repository layout
 
@@ -38,6 +38,8 @@ Learning statuses live in `data/`. Keep IDs stable and record progress only when
 ## Using the site
 
 The overview shows the current objective, parallel review, project, and tasks ready to start. A task appears under **Next tasks** when it is marked `to_do`, belongs to the active milestone or current project, and all of its dependencies are complete.
+
+The Analytics page shows demonstrated competencies, project deliverables, completed tasks, and journal frequency. Its activity calendar reflects task completions and recorded evidence. A journal entry on its own contributes only to journal frequency.
 
 Use the Tasks page to filter by status, priority, milestone, or project. The URL carries the selected filters so the view can be reopened or shared. Task and project links lead back to their related records on the site.
 
