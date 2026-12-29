@@ -9,4 +9,5 @@
 - Built the overview, roadmap, journal, filterable task list, and individual project tracking pages.
 - Added competency status filtering, milestone objectives and prerequisites, and links between the roadmap, tasks, projects, and journal entries.
 - Added a filterable learning resource library and a technical knowledge base for Markdown notes.
+- Added site-wide search with shareable query links and results that link directly to learning records.
 - Documented the branch and commit workflow in [DEVELOPMET.md](DEVELOPMET.md).

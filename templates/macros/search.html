@@ -1,0 +1,3 @@
+{% macro record(url, title, kind, description, keywords) %}
+<a href="{{ url }}" data-kind="{{ kind }}" data-description="{{ description }}" data-keywords="{{ keywords }}">{{ title }}</a>
+{% endmacro record %}
