@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      RUSTUP_TOOLCHAIN: "1.98.1"
+      ZOLA_VERSION: "0.22.1"
+      ZOLA_SHA256: "0ca09aa40376aaa9ddfb512ff9ad963262ef95edb0d0f2d5ec6961b6f5cf22ef"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: "26.15.1"
+          cache: npm
+      - name: Install Rust
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component clippy --component rustfmt
+      - name: Install Zola
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/zola.tar.gz"
+          zola_bin="$RUNNER_TEMP/zola-bin"
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSION}/zola-v${ZOLA_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            --output "$archive"
+          printf '%s  %s\n' "$ZOLA_SHA256" "$archive" | sha256sum --check
+          mkdir -p "$zola_bin"
+          tar -xzf "$archive" -C "$zola_bin" zola
+          echo "$zola_bin" >> "$GITHUB_PATH"
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Check Rust formatting
+        run: cargo fmt --all -- --check
+      - name: Run Clippy
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - name: Test Rust workspace
+        run: cargo test --locked --workspace
+      - name: Validate records and build site
+        run: npm run build
+      - name: Check links and assets
+        run: python3 scripts/check_site.py
