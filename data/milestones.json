@@ -1,0 +1,130 @@
+[
+  {
+    "id": "M1",
+    "title": "Python & Software Engineering",
+    "description": "Build reliable Python software.",
+    "objectives": [
+      "Write typed, modular Python",
+      "Package and test reproducibly"
+    ],
+    "prerequisites": [],
+    "completion_criteria": [
+      "Develop a tested Python package with typed interfaces, documented functionality, reproducible installation and a clean repository structure."
+    ],
+    "status": "review"
+  },
+  {
+    "id": "M2",
+    "title": "Mathematics & Statistical Learning",
+    "description": "Develop the mathematical foundations of statistical learning.",
+    "objectives": [
+      "Derive and implement learning objectives",
+      "Explain numerical behavior and generalization"
+    ],
+    "prerequisites": [],
+    "completion_criteria": [
+      "Independently derive, implement and explain statistical learning objectives, loss functions and gradients, including their numerical behavior and limitations."
+    ],
+    "status": "review"
+  },
+  {
+    "id": "M3",
+    "title": "Classical Machine Learning",
+    "description": "Build and evaluate reproducible classical ML experiments.",
+    "objectives": [
+      "Prepare data and fit baselines",
+      "Compare models with held-out data and analyze errors"
+    ],
+    "prerequisites": [
+      "M2"
+    ],
+    "completion_criteria": [
+      "Develop a reproducible machine learning experiment containing baselines, held-out evaluation, model comparisons, error analysis and documented conclusions."
+    ],
+    "status": "review"
+  },
+  {
+    "id": "M4",
+    "title": "Deep Learning",
+    "description": "Train and evaluate neural networks.",
+    "objectives": [
+      "Implement and optimize neural networks",
+      "Explain architectural trade-offs and failure cases"
+    ],
+    "prerequisites": [
+      "M2",
+      "M3"
+    ],
+    "completion_criteria": [
+      "Implement, train and evaluate neural networks while explaining architectural decisions, optimization behavior and observed failure cases."
+    ],
+    "status": "not_started"
+  },
+  {
+    "id": "M5",
+    "title": "Backend Engineering & System Design",
+    "description": "Build reliable backend services for model inference.",
+    "objectives": [
+      "Design and implement an API",
+      "Validate, test, and observe the service"
+    ],
+    "prerequisites": [
+      "M1"
+    ],
+    "completion_criteria": [
+      "Develop a documented and tested model inference API with validated inputs, appropriate error handling and reproducible deployment."
+    ],
+    "status": "not_started"
+  },
+  {
+    "id": "M6",
+    "title": "Generative AI & LLM Engineering",
+    "description": "Build and evaluate generative AI applications.",
+    "objectives": [
+      "Implement retrieval and grounded responses",
+      "Measure quality and evaluate application risks"
+    ],
+    "prerequisites": [
+      "M4",
+      "M5"
+    ],
+    "completion_criteria": [
+      "Build an evaluated AI application with reliable retrieval, grounded responses, documented limitations, systematic testing and performance measurements."
+    ],
+    "status": "not_started"
+  },
+  {
+    "id": "M7",
+    "title": "AI Infrastructure & MLOps",
+    "description": "Operate reproducible AI systems.",
+    "objectives": [
+      "Automate delivery and track model versions",
+      "Monitor performance and practice rollback"
+    ],
+    "prerequisites": [
+      "M3",
+      "M5"
+    ],
+    "completion_criteria": [
+      "Deploy a reproducible AI system with automated validation, monitoring, documented performance, operating costs and a rollback strategy."
+    ],
+    "status": "not_started"
+  },
+  {
+    "id": "M8",
+    "title": "Professional AI Systems",
+    "description": "Deliver and communicate a professional AI system.",
+    "objectives": [
+      "Translate requirements into an evaluated system",
+      "Document operational trade-offs and publish a case study"
+    ],
+    "prerequisites": [
+      "M6",
+      "M7"
+    ],
+    "completion_criteria": [
+      "Deliver a professional AI system accompanied by architecture documentation, evaluation results, operational considerations and a complete portfolio case study."
+    ],
+    "status": "not_started"
+  }
+]

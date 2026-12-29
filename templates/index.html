@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block main %}
+{% set focus = load_data(path="data/focus.json") %}
+{% set milestones = load_data(path="data/milestones.json") %}
+{% set projects = load_data(path="data/projects.json") %}
+<h1>{{ config.title }}</h1>
+<div class="prose mt-4">{{ section.content | safe }}</div>
+<section class="panel mt-10 max-w-3xl" aria-labelledby="focus">
+  <h2 id="focus">Current focus</h2>
+  {% for milestone in milestones %}
+    {% if milestone.id == focus.active_milestone_id %}
+      <p class="mt-5"><span class="font-mono text-sm text-muted">{{ milestone.id }}</span>
+        <a class="ml-2" href="{{ get_url(path='@/roadmap/_index.md') }}#{{ milestone.id }}">{{ milestone.title }}</a>
+      </p>
+    {% endif %}
+  {% endfor %}
+  <p class="mt-3 text-secondary">{{ focus.objective }}</p>
+  {% for project in projects %}
+    {% if project.id == focus.project_id %}
+      <p class="mt-4 text-sm text-muted">Current project · {{ project.title }}</p>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endblock main %}

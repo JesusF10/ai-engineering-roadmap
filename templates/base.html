@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="{{ config.default_language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <link rel="stylesheet" href="{{ get_url(path='css/main.css') }}">
+  {% block head %}{% endblock head %}
+</head>
+<body class="bg-canvas text-foreground">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="border-b border-line">
+    <div class="layout flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5">
+      <a class="font-semibold text-foreground" href="{{ get_url(path='@/_index.md') }}">{{ config.title }}</a>
+      <nav aria-label="Main navigation">
+        <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+          <li><a href="{{ get_url(path='@/_index.md') }}">Overview</a></li>
+          <li><a href="{{ get_url(path='@/roadmap/_index.md') }}">Roadmap</a></li>
+          <li><a href="{{ get_url(path='@/journal/_index.md') }}">Journal</a></li>
+          <li><a href="https://github.com/JesusF10/ai-engineering-roadmap">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="layout py-12 sm:py-16" id="main">
+    {% block main %}{% endblock main %}
+  </main>
+</body>
+</html>

@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated site, learning analytics, and frontend assets
+/node_modules/
+/public/
+/static/css/main.css
+/static/js/roadmap.js
+/data/generated/

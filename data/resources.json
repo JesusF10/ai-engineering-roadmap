@@ -1,0 +1,111 @@
+[
+  {
+    "id": "R-hands-on-machine-learning",
+    "title": "Hands-On Machine Learning",
+    "url": "https://github.com/ageron/handson-ml3",
+    "domain": "Machine learning",
+    "topics": [
+      "Modeling",
+      "Evaluation"
+    ],
+    "milestone_ids": [
+      "M3",
+      "M4"
+    ],
+    "format": "repository",
+    "priority": "medium"
+  },
+  {
+    "id": "R-neural-networks-zero-to-hero",
+    "title": "Neural Networks: Zero to Hero",
+    "url": "https://karpathy.ai/zero-to-hero.html",
+    "domain": "Deep learning",
+    "topics": [
+      "Neural networks",
+      "Language models"
+    ],
+    "milestone_ids": [
+      "M4",
+      "M6"
+    ],
+    "format": "course",
+    "priority": "medium"
+  },
+  {
+    "id": "R-pytorch-tutorials",
+    "title": "PyTorch Tutorials",
+    "url": "https://docs.pytorch.org/tutorials/",
+    "domain": "Deep learning",
+    "topics": [
+      "PyTorch",
+      "Training"
+    ],
+    "milestone_ids": [
+      "M4"
+    ],
+    "format": "tutorial",
+    "priority": "medium"
+  },
+  {
+    "id": "R-hugging-face-llm-course",
+    "title": "Hugging Face LLM Course",
+    "url": "https://huggingface.co/learn/llm-course/chapter1/1",
+    "domain": "Generative AI",
+    "topics": [
+      "Transformers",
+      "Tokenization"
+    ],
+    "milestone_ids": [
+      "M6"
+    ],
+    "format": "course",
+    "priority": "medium"
+  },
+  {
+    "id": "R-ai-engineering-by-chip-huyen",
+    "title": "AI Engineering by Chip Huyen",
+    "url": "https://github.com/chiphuyen/aie-book",
+    "domain": "AI engineering",
+    "topics": [
+      "LLM applications",
+      "Evaluation"
+    ],
+    "milestone_ids": [
+      "M6",
+      "M8"
+    ],
+    "format": "repository",
+    "priority": "medium"
+  },
+  {
+    "id": "R-full-stack-deep-learning",
+    "title": "Full Stack Deep Learning",
+    "url": "https://fullstackdeeplearning.com/",
+    "domain": "AI engineering",
+    "topics": [
+      "Deployment",
+      "Product development"
+    ],
+    "milestone_ids": [
+      "M7",
+      "M8"
+    ],
+    "format": "course",
+    "priority": "medium"
+  },
+  {
+    "id": "R-made-with-ml",
+    "title": "Made With ML",
+    "url": "https://madewithml.com/",
+    "domain": "MLOps",
+    "topics": [
+      "Training",
+      "Model operations"
+    ],
+    "milestone_ids": [
+      "M7"
+    ],
+    "format": "course",
+    "priority": "medium"
+  }
+]

@@ -1,0 +1,227 @@
+[
+  {
+    "id": "T-create-repository",
+    "title": "Create the machine learning library repository",
+    "description": "Set up a dedicated repository for the library.",
+    "status": "to_do",
+    "priority": "high",
+    "milestone_id": "M1",
+    "competency_ids": [
+      "C-M1-git-and-github"
+    ],
+    "project_id": "P1",
+    "dependencies": [],
+    "acceptance_criteria": [
+      "A dedicated repository exists with an initial README."
+    ],
+    "created_on": "2026-12-27"
+  },
+  {
+    "id": "T-configure-uv",
+    "title": "Configure uv",
+    "description": "Define project metadata and a reproducible Python environment.",
+    "status": "backlog",
+    "priority": "medium",
+    "milestone_id": "M1",
+    "competency_ids": [
+      "C-M1-dependency-management"
+    ],
+    "project_id": "P1",
+    "dependencies": [
+      "T-create-repository"
+    ],
+    "acceptance_criteria": [
+      "uv sync installs the locked dependencies."
+    ],
+    "created_on": "2026-12-27"
+  },
+  {
+    "id": "T-configure-ruff",
+    "title": "Configure Ruff",
+    "description": "Configure linting and formatting for the Python project.",
+    "status": "backlog",
+    "priority": "medium",
+    "milestone_id": "M1",
+    "competency_ids": [
+      "C-M1-python-packaging"
+    ],
+    "project_id": "P1",
+    "dependencies": [
+      "T-configure-uv"
+    ],
+    "acceptance_criteria": [
+      "The documented Ruff lint and formatting checks run."
+    ],
+    "created_on": "2026-12-27"
+  },
+  {
+    "id": "T-configure-ty",
+    "title": "Configure ty",
+    "description": "Configure type checking for the library.",
+    "status": "backlog",
+    "priority": "medium",
+    "milestone_id": "M1",
+    "competency_ids": [
+      "C-M1-type-annotations"
+    ],
+    "project_id": "P1",
+    "dependencies": [
+      "T-configure-uv"
+    ],
+    "acceptance_criteria": [
+      "The documented ty check runs against the package."
+    ],
+    "created_on": "2026-12-27"
+  },
+  {
+    "id": "T-configure-pytest",
+    "title": "Configure pytest",
+    "description": "Configure test discovery and execution.",
+    "status": "backlog",
+    "priority": "medium",
+    "milestone_id": "M1",
+    "competency_ids": [
+      "C-M1-unit-testing"
+    ],
+    "project_id": "P1",
+    "dependencies": [
+      "T-configure-uv"
+    ],
+    "acceptance_criteria": [
+      "pytest discovers and runs a test."
+    ],
+    "created_on": "2026-12-27"
+  },
+  {
+    "id": "T-package-layout",
+    "title": "Establish a src-based package layout",
+    "description": "Create an installable Python package under src/.",
+    "status": "backlog",
+    "priority": "medium",
+    "milestone_id": "M1",
+    "competency_ids": [
+      "C-M1-python-packaging"
+    ],
+    "project_id": "P1",
+    "dependencies": [
+      "T-configure-uv"
+    ],
+    "acceptance_criteria": [
+      "The package can be imported after uv sync."
+    ],
+    "created_on": "2026-12-27"
+  },
+  {
+    "id": "T-review-linear-regression",
+    "title": "Review linear regression",
+    "description": "Review the objective and prediction rule.",
+    "status": "to_do",
+    "priority": "high",
+    "milestone_id": "M3",
+    "competency_ids": [
+      "C-M3-linear-regression"
+    ],
+    "project_id": "P1",
+    "dependencies": [],
+    "acceptance_criteria": [
+      "Notes explain the model, objective, and assumptions."
+    ],
+    "created_on": "2026-12-27"
+  },
+  {
+    "id": "T-review-gradient-descent",
+    "title": "Review gradient descent",
+    "description": "Review the gradient and update rule for least squares.",
+    "status": "to_do",
+    "priority": "high",
+    "milestone_id": "M2",
+    "competency_ids": [
+      "C-M2-gradient-descent"
+    ],
+    "project_id": "P1",
+    "dependencies": [],
+    "acceptance_criteria": [
+      "Notes derive the gradient and explain the learning rate."
+    ],
+    "created_on": "2026-12-27"
+  },
+  {
+    "id": "T-implement-linear-regression",
+    "title": "Implement NumPy linear regression",
+    "description": "Implement the first estimator with fit() and predict().",
+    "status": "backlog",
+    "priority": "medium",
+    "milestone_id": "M3",
+    "competency_ids": [
+      "C-M3-linear-regression"
+    ],
+    "project_id": "P1",
+    "dependencies": [
+      "T-package-layout",
+      "T-review-linear-regression",
+      "T-review-gradient-descent"
+    ],
+    "acceptance_criteria": [
+      "The estimator fits training data and returns predictions with the expected shape."
+    ],
+    "created_on": "2026-12-27"
+  },
+  {
+    "id": "T-test-synthetic-data",
+    "title": "Test on synthetic data",
+    "description": "Check estimator correctness on a reproducible synthetic dataset.",
+    "status": "backlog",
+    "priority": "medium",
+    "milestone_id": "M3",
+    "competency_ids": [
+      "C-M3-linear-regression"
+    ],
+    "project_id": "P1",
+    "dependencies": [
+      "T-implement-linear-regression",
+      "T-configure-pytest"
+    ],
+    "acceptance_criteria": [
+      "A deterministic test checks predictions within a documented tolerance."
+    ],
+    "created_on": "2026-12-27"
+  },
+  {
+    "id": "T-compare-scikit-learn",
+    "title": "Compare predictions against scikit-learn",
+    "description": "Compare both estimators on identical data.",
+    "status": "backlog",
+    "priority": "medium",
+    "milestone_id": "M3",
+    "competency_ids": [
+      "C-M3-model-calibration"
+    ],
+    "project_id": "P1",
+    "dependencies": [
+      "T-test-synthetic-data"
+    ],
+    "acceptance_criteria": [
+      "Record the prediction comparison, setup, and tolerance."
+    ],
+    "created_on": "2026-12-27"
+  },
+  {
+    "id": "T-document-findings",
+    "title": "Document findings and unresolved questions",
+    "description": "Summarize implementation decisions, comparisons, and open questions.",
+    "status": "backlog",
+    "priority": "medium",
+    "milestone_id": "M3",
+    "competency_ids": [
+      "C-M3-error-analysis"
+    ],
+    "project_id": "P1",
+    "dependencies": [
+      "T-compare-scikit-learn"
+    ],
+    "acceptance_criteria": [
+      "Document the results, limitations, and unresolved questions."
+    ],
+    "created_on": "2026-12-27"
+  }
+]

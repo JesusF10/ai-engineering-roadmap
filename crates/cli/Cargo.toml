@@ -1,0 +1,9 @@
+[package]
+name = "journey"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+journey-core = { path = "../core" }

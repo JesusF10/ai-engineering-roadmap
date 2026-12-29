@@ -1,0 +1,219 @@
+[
+  {
+    "id": "P1",
+    "title": "Machine Learning Library from Scratch",
+    "description": "Develop a NumPy-based ML package and evaluate it against reference implementations.",
+    "objectives": [
+      "Implement classical estimators and PCA",
+      "Test numerical correctness and compare against scikit-learn"
+    ],
+    "technologies": [
+      "Python",
+      "NumPy",
+      "scikit-learn",
+      "pytest",
+      "uv",
+      "Ruff",
+      "ty"
+    ],
+    "milestone_ids": [
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "competency_ids": [
+      "C-M1-python-packaging",
+      "C-M3-linear-regression",
+      "C-M3-principal-component-analysis"
+    ],
+    "status": "proposed",
+    "deliverables": [
+      {
+        "id": "D-P1-installable-python-package",
+        "title": "Installable Python package",
+        "completed": false
+      },
+      {
+        "id": "D-P1-tested-estimators-and-pca",
+        "title": "Tested estimators and PCA",
+        "completed": false
+      },
+      {
+        "id": "D-P1-documented-benchmarks-and-comparisons",
+        "title": "Documented benchmarks and comparisons",
+        "completed": false
+      }
+    ],
+    "completion_criteria": [
+      "Reproduce installation, tests, and comparisons from the documentation."
+    ]
+  },
+  {
+    "id": "P2",
+    "title": "Scientific Machine Learning Application",
+    "description": "Build a scientific analysis application using publishable XPS data or a permitted substitute.",
+    "objectives": [
+      "Make preprocessing and experiments reproducible",
+      "Serve predictions through an API"
+    ],
+    "technologies": [
+      "Python",
+      "scikit-learn",
+      "FastAPI",
+      "Pydantic",
+      "Docker"
+    ],
+    "milestone_ids": [
+      "M3",
+      "M5"
+    ],
+    "competency_ids": [],
+    "status": "planned",
+    "deliverables": [
+      {
+        "id": "D-P2-reproducible-experiment",
+        "title": "Reproducible experiment",
+        "completed": false
+      },
+      {
+        "id": "D-P2-containerized-prediction-api",
+        "title": "Containerized prediction API",
+        "completed": false
+      }
+    ],
+    "completion_criteria": [
+      "Evaluate on permitted data and document the evaluation and prediction API."
+    ]
+  },
+  {
+    "id": "P3",
+    "title": "GPT-style Language Model from Scratch",
+    "description": "Implement a small transformer language model using permitted training data.",
+    "objectives": [
+      "Implement tokenization and transformer blocks",
+      "Train and evaluate generated outputs"
+    ],
+    "technologies": [
+      "Python",
+      "PyTorch"
+    ],
+    "milestone_ids": [
+      "M4"
+    ],
+    "competency_ids": [],
+    "status": "planned",
+    "deliverables": [
+      {
+        "id": "D-P3-tokenizer-and-transformer",
+        "title": "Tokenizer and transformer",
+        "completed": false
+      },
+      {
+        "id": "D-P3-training-and-evaluation-pipeline",
+        "title": "Training and evaluation pipeline",
+        "completed": false
+      }
+    ],
+    "completion_criteria": [
+      "Report validation metrics and limitations with reproducible instructions."
+    ]
+  },
+  {
+    "id": "P4",
+    "title": "Scientific Literature Assistant",
+    "description": "Build a retrieval-augmented assistant for scientific literature.",
+    "objectives": [
+      "Retrieve and cite relevant documents",
+      "Measure answer quality, latency, and cost"
+    ],
+    "technologies": [],
+    "milestone_ids": [
+      "M5",
+      "M6"
+    ],
+    "competency_ids": [],
+    "status": "planned",
+    "deliverables": [
+      {
+        "id": "D-P4-document-ingestion-and-retrieval",
+        "title": "Document ingestion and retrieval",
+        "completed": false
+      },
+      {
+        "id": "D-P4-grounded-answer-evaluation",
+        "title": "Grounded answer evaluation",
+        "completed": false
+      }
+    ],
+    "completion_criteria": [
+      "Evaluate citation grounding and record common failure modes."
+    ]
+  },
+  {
+    "id": "P5",
+    "title": "Agentic Data Scientist",
+    "description": "Build an AI agent for exploratory data analysis and reporting.",
+    "objectives": [
+      "Run analysis tools in a restricted environment",
+      "Evaluate analysis and recovery from errors"
+    ],
+    "technologies": [],
+    "milestone_ids": [
+      "M6",
+      "M7"
+    ],
+    "competency_ids": [],
+    "status": "planned",
+    "deliverables": [
+      {
+        "id": "D-P5-restricted-analysis-tools",
+        "title": "Restricted analysis tools",
+        "completed": false
+      },
+      {
+        "id": "D-P5-evaluation-and-report-generation",
+        "title": "Evaluation and report generation",
+        "completed": false
+      }
+    ],
+    "completion_criteria": [
+      "Demonstrate defined permission boundaries and evaluate reports and error recovery."
+    ]
+  },
+  {
+    "id": "P6",
+    "title": "Production AI System",
+    "description": "Deliver an evaluated AI system for a real-world problem.",
+    "objectives": [
+      "Define requirements and build a deployable system",
+      "Document monitoring, cost, and trade-offs"
+    ],
+    "technologies": [],
+    "milestone_ids": [
+      "M7",
+      "M8"
+    ],
+    "competency_ids": [],
+    "status": "planned",
+    "deliverables": [
+      {
+        "id": "D-P6-deployable-ai-application",
+        "title": "Deployable AI application",
+        "completed": false
+      },
+      {
+        "id": "D-P6-operational-evaluation",
+        "title": "Operational evaluation",
+        "completed": false
+      },
+      {
+        "id": "D-P6-portfolio-case-study",
+        "title": "Portfolio case study",
+        "completed": false
+      }
+    ],
+    "completion_criteria": [
+      "Document evaluation, deployment, monitoring, relevant security controls, and operating costs."
+    ]
+  }
+]

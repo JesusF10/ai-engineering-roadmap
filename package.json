@@ -1,0 +1,22 @@
+{
+  "name": "ai-engineering-journey",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "cargo run --locked --quiet --bin journey -- validate",
+    "build:css": "tailwindcss -i assets/styles/main.css -o static/css/main.css --minify",
+    "build:js": "tsc --project tsconfig.json",
+    "build:assets": "npm run build:css && npm run build:js",
+    "predev": "npm run validate && npm run build:assets",
+    "dev": "zola serve",
+    "prebuild": "npm run validate && npm run build:assets",
+    "build": "zola build"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.1.18",
+    "tailwindcss": "4.1.18",
+    "typescript": "5.9.3"
+  }
+}

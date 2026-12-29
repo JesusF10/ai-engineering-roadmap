@@ -1,0 +1,1045 @@
+[
+  {
+    "id": "C-M1-advanced-python",
+    "milestone_id": "M1",
+    "title": "Advanced Python",
+    "topic": "Python language",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-type-annotations",
+    "milestone_id": "M1",
+    "title": "Type annotations",
+    "topic": "Python language",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-object-oriented-programming",
+    "milestone_id": "M1",
+    "title": "Object-oriented programming",
+    "topic": "Python language",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-composition-and-inheritance",
+    "milestone_id": "M1",
+    "title": "Composition and inheritance",
+    "topic": "Python language",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-iterators-and-generators",
+    "milestone_id": "M1",
+    "title": "Iterators and generators",
+    "topic": "Python language",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-decorators",
+    "milestone_id": "M1",
+    "title": "Decorators",
+    "topic": "Python language",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-exception-handling",
+    "milestone_id": "M1",
+    "title": "Exception handling",
+    "topic": "Python language",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-asynchronous-programming",
+    "milestone_id": "M1",
+    "title": "Asynchronous programming",
+    "topic": "Python language",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-data-structures",
+    "milestone_id": "M1",
+    "title": "Data structures",
+    "topic": "Algorithms",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-algorithms",
+    "milestone_id": "M1",
+    "title": "Algorithms",
+    "topic": "Algorithms",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-computational-complexity",
+    "milestone_id": "M1",
+    "title": "Computational complexity",
+    "topic": "Algorithms",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-dependency-management",
+    "milestone_id": "M1",
+    "title": "Dependency management",
+    "topic": "Development workflow",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-python-packaging",
+    "milestone_id": "M1",
+    "title": "Python packaging",
+    "topic": "Development workflow",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-modular-architecture",
+    "milestone_id": "M1",
+    "title": "Modular architecture",
+    "topic": "Development workflow",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-git-and-github",
+    "milestone_id": "M1",
+    "title": "Git and GitHub",
+    "topic": "Development workflow",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-linux",
+    "milestone_id": "M1",
+    "title": "Linux",
+    "topic": "Development workflow",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-logging",
+    "milestone_id": "M1",
+    "title": "Logging",
+    "topic": "Reliability",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-unit-testing",
+    "milestone_id": "M1",
+    "title": "Unit testing",
+    "topic": "Reliability",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-integration-testing",
+    "milestone_id": "M1",
+    "title": "Integration testing",
+    "topic": "Reliability",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M1-reproducible-development-environments",
+    "milestone_id": "M1",
+    "title": "Reproducible development environments",
+    "topic": "Reliability",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-linear-algebra",
+    "milestone_id": "M2",
+    "title": "Linear algebra",
+    "topic": "Linear algebra",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-vectors-and-matrices",
+    "milestone_id": "M2",
+    "title": "Vectors and matrices",
+    "topic": "Linear algebra",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-eigenvalues-and-eigenvectors",
+    "milestone_id": "M2",
+    "title": "Eigenvalues and eigenvectors",
+    "topic": "Linear algebra",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-eigendecomposition",
+    "milestone_id": "M2",
+    "title": "Eigendecomposition",
+    "topic": "Linear algebra",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-singular-value-decomposition",
+    "milestone_id": "M2",
+    "title": "Singular Value Decomposition",
+    "topic": "Linear algebra",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-multivariate-calculus",
+    "milestone_id": "M2",
+    "title": "Multivariate calculus",
+    "topic": "Linear algebra",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-gradients-and-derivatives",
+    "milestone_id": "M2",
+    "title": "Gradients and derivatives",
+    "topic": "Calculus",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-probability-theory",
+    "milestone_id": "M2",
+    "title": "Probability theory",
+    "topic": "Calculus",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-conditional-probability",
+    "milestone_id": "M2",
+    "title": "Conditional probability",
+    "topic": "Probability and inference",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-probability-distributions",
+    "milestone_id": "M2",
+    "title": "Probability distributions",
+    "topic": "Probability and inference",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-expected-values-and-variance",
+    "milestone_id": "M2",
+    "title": "Expected values and variance",
+    "topic": "Probability and inference",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-statistical-inference",
+    "milestone_id": "M2",
+    "title": "Statistical inference",
+    "topic": "Probability and inference",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-maximum-likelihood-estimation",
+    "milestone_id": "M2",
+    "title": "Maximum likelihood estimation",
+    "topic": "Probability and inference",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-numerical-optimization",
+    "milestone_id": "M2",
+    "title": "Numerical optimization",
+    "topic": "Probability and inference",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-gradient-descent",
+    "milestone_id": "M2",
+    "title": "Gradient descent",
+    "topic": "Optimization and learning theory",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-information-theory",
+    "milestone_id": "M2",
+    "title": "Information theory",
+    "topic": "Optimization and learning theory",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-bias-variance-trade-off",
+    "milestone_id": "M2",
+    "title": "Bias–variance trade-off",
+    "topic": "Optimization and learning theory",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-generalization",
+    "milestone_id": "M2",
+    "title": "Generalization",
+    "topic": "Optimization and learning theory",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M2-vc-dimension",
+    "milestone_id": "M2",
+    "title": "VC dimension",
+    "topic": "Optimization and learning theory",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-data-preprocessing",
+    "milestone_id": "M3",
+    "title": "Data preprocessing",
+    "topic": "Data preparation",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-exploratory-data-analysis",
+    "milestone_id": "M3",
+    "title": "Exploratory data analysis",
+    "topic": "Data preparation",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-feature-engineering",
+    "milestone_id": "M3",
+    "title": "Feature engineering",
+    "topic": "Data preparation",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-linear-regression",
+    "milestone_id": "M3",
+    "title": "Linear regression",
+    "topic": "Models and representations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-logistic-regression",
+    "milestone_id": "M3",
+    "title": "Logistic regression",
+    "topic": "Models and representations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-softmax-regression",
+    "milestone_id": "M3",
+    "title": "Softmax regression",
+    "topic": "Models and representations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-support-vector-machines",
+    "milestone_id": "M3",
+    "title": "Support vector machines",
+    "topic": "Models and representations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-decision-trees",
+    "milestone_id": "M3",
+    "title": "Decision trees",
+    "topic": "Models and representations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-ensemble-methods",
+    "milestone_id": "M3",
+    "title": "Ensemble methods",
+    "topic": "Models and representations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-clustering",
+    "milestone_id": "M3",
+    "title": "Clustering",
+    "topic": "Models and representations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-principal-component-analysis",
+    "milestone_id": "M3",
+    "title": "Principal Component Analysis",
+    "topic": "Models and representations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-dimensionality-reduction",
+    "milestone_id": "M3",
+    "title": "Dimensionality reduction",
+    "topic": "Model evaluation",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-regularization",
+    "milestone_id": "M3",
+    "title": "Regularization",
+    "topic": "Model evaluation",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-cross-validation",
+    "milestone_id": "M3",
+    "title": "Cross-validation",
+    "topic": "Model evaluation",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-hyperparameter-optimization",
+    "milestone_id": "M3",
+    "title": "Hyperparameter optimization",
+    "topic": "Model evaluation",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-evaluation-metrics",
+    "milestone_id": "M3",
+    "title": "Evaluation metrics",
+    "topic": "Model evaluation",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-data-leakage",
+    "milestone_id": "M3",
+    "title": "Data leakage",
+    "topic": "Model evaluation",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-model-calibration",
+    "milestone_id": "M3",
+    "title": "Model calibration",
+    "topic": "Model evaluation",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-uncertainty",
+    "milestone_id": "M3",
+    "title": "Uncertainty",
+    "topic": "Model evaluation",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M3-error-analysis",
+    "milestone_id": "M3",
+    "title": "Error analysis",
+    "topic": "Model evaluation",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-pytorch",
+    "milestone_id": "M4",
+    "title": "PyTorch",
+    "topic": "PyTorch foundations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-tensors",
+    "milestone_id": "M4",
+    "title": "Tensors",
+    "topic": "PyTorch foundations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-automatic-differentiation",
+    "milestone_id": "M4",
+    "title": "Automatic differentiation",
+    "topic": "PyTorch foundations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-neural-network-architectures",
+    "milestone_id": "M4",
+    "title": "Neural network architectures",
+    "topic": "Training",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-forward-propagation",
+    "milestone_id": "M4",
+    "title": "Forward propagation",
+    "topic": "Training",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-backpropagation",
+    "milestone_id": "M4",
+    "title": "Backpropagation",
+    "topic": "Training",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-activation-functions",
+    "milestone_id": "M4",
+    "title": "Activation functions",
+    "topic": "Training",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-loss-functions",
+    "milestone_id": "M4",
+    "title": "Loss functions",
+    "topic": "Training",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-optimizers",
+    "milestone_id": "M4",
+    "title": "Optimizers",
+    "topic": "Training",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-weight-initialization",
+    "milestone_id": "M4",
+    "title": "Weight initialization",
+    "topic": "Training",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-regularization",
+    "milestone_id": "M4",
+    "title": "Regularization",
+    "topic": "Training",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-training-loops",
+    "milestone_id": "M4",
+    "title": "Training loops",
+    "topic": "Training",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-convolutional-neural-networks",
+    "milestone_id": "M4",
+    "title": "Convolutional neural networks",
+    "topic": "Architectures",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-sequence-models",
+    "milestone_id": "M4",
+    "title": "Sequence models",
+    "topic": "Architectures",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-embeddings",
+    "milestone_id": "M4",
+    "title": "Embeddings",
+    "topic": "Architectures",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-attention-mechanisms",
+    "milestone_id": "M4",
+    "title": "Attention mechanisms",
+    "topic": "Architectures",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-transformers",
+    "milestone_id": "M4",
+    "title": "Transformers",
+    "topic": "Architectures",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M4-transfer-learning",
+    "milestone_id": "M4",
+    "title": "Transfer learning",
+    "topic": "Architectures",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M5-http",
+    "milestone_id": "M5",
+    "title": "HTTP",
+    "topic": "Web APIs",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M5-rest-apis",
+    "milestone_id": "M5",
+    "title": "REST APIs",
+    "topic": "Web APIs",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M5-fastapi",
+    "milestone_id": "M5",
+    "title": "FastAPI",
+    "topic": "Web APIs",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M5-pydantic",
+    "milestone_id": "M5",
+    "title": "Pydantic",
+    "topic": "Web APIs",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M5-sql",
+    "milestone_id": "M5",
+    "title": "SQL",
+    "topic": "Persistence",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M5-postgresql",
+    "milestone_id": "M5",
+    "title": "PostgreSQL",
+    "topic": "Persistence",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M5-database-design",
+    "milestone_id": "M5",
+    "title": "Database design",
+    "topic": "Persistence",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M5-authentication",
+    "milestone_id": "M5",
+    "title": "Authentication",
+    "topic": "Access and contracts",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M5-authorization",
+    "milestone_id": "M5",
+    "title": "Authorization",
+    "topic": "Access and contracts",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M5-api-contracts",
+    "milestone_id": "M5",
+    "title": "API contracts",
+    "topic": "Access and contracts",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M5-asynchronous-processing",
+    "milestone_id": "M5",
+    "title": "Asynchronous processing",
+    "topic": "Service engineering",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M5-caching",
+    "milestone_id": "M5",
+    "title": "Caching",
+    "topic": "Service engineering",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M5-system-architecture",
+    "milestone_id": "M5",
+    "title": "System architecture",
+    "topic": "Service engineering",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M5-input-validation",
+    "milestone_id": "M5",
+    "title": "Input validation",
+    "topic": "Service engineering",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M5-error-handling",
+    "milestone_id": "M5",
+    "title": "Error handling",
+    "topic": "Service engineering",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M5-automated-testing",
+    "milestone_id": "M5",
+    "title": "Automated testing",
+    "topic": "Service engineering",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M5-observability",
+    "milestone_id": "M5",
+    "title": "Observability",
+    "topic": "Service engineering",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-tokenization",
+    "milestone_id": "M6",
+    "title": "Tokenization",
+    "topic": "Language model foundations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-embeddings",
+    "milestone_id": "M6",
+    "title": "Embeddings",
+    "topic": "Language model foundations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-semantic-search",
+    "milestone_id": "M6",
+    "title": "Semantic search",
+    "topic": "Language model foundations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-large-language-model-architecture",
+    "milestone_id": "M6",
+    "title": "Large language model architecture",
+    "topic": "Language model foundations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-model-inference",
+    "milestone_id": "M6",
+    "title": "Model inference",
+    "topic": "Language model foundations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-sampling-and-decoding",
+    "milestone_id": "M6",
+    "title": "Sampling and decoding",
+    "topic": "Language model foundations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-prompt-engineering",
+    "milestone_id": "M6",
+    "title": "Prompt engineering",
+    "topic": "Language model foundations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-structured-outputs",
+    "milestone_id": "M6",
+    "title": "Structured outputs",
+    "topic": "Language model foundations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-vector-databases",
+    "milestone_id": "M6",
+    "title": "Vector databases",
+    "topic": "Retrieval",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-retrieval-augmented-generation",
+    "milestone_id": "M6",
+    "title": "Retrieval-augmented generation",
+    "topic": "Retrieval",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-document-chunking",
+    "milestone_id": "M6",
+    "title": "Document chunking",
+    "topic": "Retrieval",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-reranking",
+    "milestone_id": "M6",
+    "title": "Reranking",
+    "topic": "Retrieval",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-grounded-generation",
+    "milestone_id": "M6",
+    "title": "Grounded generation",
+    "topic": "Application workflows",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-tool-calling",
+    "milestone_id": "M6",
+    "title": "Tool calling",
+    "topic": "Application workflows",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-agentic-workflows",
+    "milestone_id": "M6",
+    "title": "Agentic workflows",
+    "topic": "Application workflows",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-model-context-protocol",
+    "milestone_id": "M6",
+    "title": "Model Context Protocol",
+    "topic": "Application workflows",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-llm-evaluation",
+    "milestone_id": "M6",
+    "title": "LLM evaluation",
+    "topic": "Application workflows",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-fine-tuning",
+    "milestone_id": "M6",
+    "title": "Fine-tuning",
+    "topic": "Adaptation and safety",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-lora",
+    "milestone_id": "M6",
+    "title": "LoRA",
+    "topic": "Adaptation and safety",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-qlora",
+    "milestone_id": "M6",
+    "title": "QLoRA",
+    "topic": "Adaptation and safety",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-prompt-injection-defenses",
+    "milestone_id": "M6",
+    "title": "Prompt-injection defenses",
+    "topic": "Adaptation and safety",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-ai-application-security",
+    "milestone_id": "M6",
+    "title": "AI application security",
+    "topic": "Adaptation and safety",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-data-privacy",
+    "milestone_id": "M6",
+    "title": "Data privacy",
+    "topic": "Adaptation and safety",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-docker",
+    "milestone_id": "M7",
+    "title": "Docker",
+    "topic": "Deployment infrastructure",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-docker-compose",
+    "milestone_id": "M7",
+    "title": "Docker Compose",
+    "topic": "Deployment infrastructure",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-ci-cd",
+    "milestone_id": "M7",
+    "title": "CI/CD",
+    "topic": "Deployment infrastructure",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-github-actions",
+    "milestone_id": "M7",
+    "title": "GitHub Actions",
+    "topic": "Deployment infrastructure",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-cloud-computing",
+    "milestone_id": "M7",
+    "title": "Cloud computing",
+    "topic": "Deployment infrastructure",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-experiment-tracking",
+    "milestone_id": "M7",
+    "title": "Experiment tracking",
+    "topic": "ML delivery",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-model-versioning",
+    "milestone_id": "M7",
+    "title": "Model versioning",
+    "topic": "ML delivery",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-artifact-management",
+    "milestone_id": "M7",
+    "title": "Artifact management",
+    "topic": "ML delivery",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-model-serving",
+    "milestone_id": "M7",
+    "title": "Model serving",
+    "topic": "ML delivery",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-quantization",
+    "milestone_id": "M7",
+    "title": "Quantization",
+    "topic": "ML delivery",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-inference-optimization",
+    "milestone_id": "M7",
+    "title": "Inference optimization",
+    "topic": "ML delivery",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-monitoring",
+    "milestone_id": "M7",
+    "title": "Monitoring",
+    "topic": "Operations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-data-drift",
+    "milestone_id": "M7",
+    "title": "Data drift",
+    "topic": "Operations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-model-drift",
+    "milestone_id": "M7",
+    "title": "Model drift",
+    "topic": "Operations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-secrets-management",
+    "milestone_id": "M7",
+    "title": "Secrets management",
+    "topic": "Operations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-infrastructure-security",
+    "milestone_id": "M7",
+    "title": "Infrastructure security",
+    "topic": "Operations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-cost-optimization",
+    "milestone_id": "M7",
+    "title": "Cost optimization",
+    "topic": "Operations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-reliability",
+    "milestone_id": "M7",
+    "title": "Reliability",
+    "topic": "Operations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-rollback-strategies",
+    "milestone_id": "M7",
+    "title": "Rollback strategies",
+    "topic": "Operations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M8-ai-system-architecture",
+    "milestone_id": "M8",
+    "title": "AI system architecture",
+    "topic": "System design",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M8-requirements-engineering",
+    "milestone_id": "M8",
+    "title": "Requirements engineering",
+    "topic": "System design",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M8-product-oriented-development",
+    "milestone_id": "M8",
+    "title": "Product-oriented development",
+    "topic": "System design",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M8-engineering-trade-offs",
+    "milestone_id": "M8",
+    "title": "Engineering trade-offs",
+    "topic": "System design",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M8-reliable-ai-systems",
+    "milestone_id": "M8",
+    "title": "Reliable AI systems",
+    "topic": "System design",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M8-responsible-ai",
+    "milestone_id": "M8",
+    "title": "Responsible AI",
+    "topic": "Reliability and responsibility",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M8-security",
+    "milestone_id": "M8",
+    "title": "Security",
+    "topic": "Reliability and responsibility",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M8-human-in-the-loop-systems",
+    "milestone_id": "M8",
+    "title": "Human-in-the-loop systems",
+    "topic": "Reliability and responsibility",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M8-technical-documentation",
+    "milestone_id": "M8",
+    "title": "Technical documentation",
+    "topic": "Reliability and responsibility",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M8-technical-communication",
+    "milestone_id": "M8",
+    "title": "Technical communication",
+    "topic": "Professional practice",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M8-open-source-contributions",
+    "milestone_id": "M8",
+    "title": "Open-source contributions",
+    "topic": "Professional practice",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M8-portfolio-development",
+    "milestone_id": "M8",
+    "title": "Portfolio development",
+    "topic": "Professional practice",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M8-technical-interview-preparation",
+    "milestone_id": "M8",
+    "title": "Technical interview preparation",
+    "topic": "Professional practice",
+    "status": "not_started"
+  }
+]

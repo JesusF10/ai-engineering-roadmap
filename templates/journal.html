@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
+{% block main %}
+<h1>{{ section.title }}</h1>
+<ul class="mt-8 grid max-w-3xl gap-4">
+  {% for entry in section.pages %}
+  <li class="panel">
+    <a class="font-semibold" href="{{ entry.permalink }}">{{ entry.title }}</a>
+    <time class="mt-2 block font-mono text-sm text-muted" datetime="{{ entry.date }}">{{ entry.date }}</time>
+  </li>
+  {% else %}
+  <li class="text-secondary">No entries yet.</li>
+  {% endfor %}
+</ul>
+{% endblock main %}

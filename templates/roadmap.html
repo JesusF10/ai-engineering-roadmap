@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
+{% block head %}
+<script type="module" src="{{ get_url(path='js/roadmap.js') }}"></script>
+{% endblock head %}
+{% block main %}
+{% set milestones = load_data(path="data/milestones.json") %}
+{% set competencies = load_data(path="data/competencies.json") %}
+{% set focus = load_data(path="data/focus.json") %}
+<h1>{{ section.title }}</h1>
+<div class="prose mt-4">{{ section.content | safe }}</div>
+<div class="mt-10 max-w-4xl">
+  <div class="mb-4 flex flex-wrap gap-3 empty:hidden">
+    <button class="action" type="button" data-roadmap-action="expand" hidden>Expand all</button>
+    <button class="action" type="button" data-roadmap-action="collapse" hidden>Collapse all</button>
+  </div>
+  <div class="grid gap-4">
+    {% for milestone in milestones %}
+    {% set skills = competencies | filter(attribute="milestone_id", value=milestone.id) %}
+    {% set demonstrated = skills | filter(attribute="status", value="demonstrated") %}
+    <details id="{{ milestone.id }}" class="panel scroll-mt-4" data-milestone{% if milestone.id == focus.active_milestone_id %} open{% endif %}>
+      <summary class="cursor-pointer">
+        <span class="ml-1 font-mono text-sm text-muted">{{ milestone.id }}</span>
+        <span class="ml-2 font-semibold">{{ milestone.title }}</span>
+        <span class="ml-2 text-sm text-muted">{{ milestone.status | replace(from="_", to=" ") | capitalize }}</span>
+        {% if milestone.id == focus.active_milestone_id %}<span class="ml-2 text-sm text-accent">Current focus</span>{% endif %}
+      </summary>
+      <div class="mt-5 border-t border-line pt-5">
+        <p class="text-secondary">{{ milestone.description }}</p>
+        <p class="mt-3 font-mono text-sm text-muted">
+          {% if skills | length > 0 %}{{ demonstrated | length }}/{{ skills | length }} competencies demonstrated{% else %}No competencies registered{% endif %}
+        </p>
+        <h2 class="mt-6">Competencies</h2>
+        {% for topic, entries in skills | group_by(attribute="topic") %}
+        <h3 class="mt-5 text-sm font-medium text-secondary">{{ topic }}</h3>
+        <ul class="mt-2 divide-y divide-line">
+          {% for skill in entries %}
+          <li id="{{ skill.id }}" class="flex flex-wrap justify-between gap-x-4 gap-y-1 py-2 text-sm">
+            <span>{{ skill.title }}</span>
+            <span class="text-muted">{{ skill.status | replace(from="_", to=" ") | capitalize }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% endfor %}
+        <h2 class="mt-6">Completion criteria</h2>
+        <ul class="mt-2 grid list-disc gap-2 pl-5 text-secondary">
+          {% for criterion in milestone.completion_criteria %}
+          <li>{{ criterion }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</div>
+{% endblock main %}

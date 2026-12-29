@@ -1,0 +1,13 @@
+{
+  "active_milestone_id": "M1",
+  "review_milestone_ids": [
+    "M2"
+  ],
+  "project_id": "P1",
+  "objective": "Create a reproducible Python package and implement, test, and benchmark the first machine learning estimator.",
+  "considerations": [
+    "Review existing university coursework before repeating familiar material.",
+    "Use permitted public or synthetic data when XPS data is restricted.",
+    "Use small models or hosted GPU notebooks for computationally demanding work."
+  ]
+}
