@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% import "macros/search.html" as index %}
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
+{% block head %}
+<script type="module" src="{{ get_url(path='js/search.js') }}"></script>
+{% endblock head %}
+{% block main %}
+{% set roadmap = get_url(path="@/roadmap/_index.md") %}
+{% set tasks_url = get_url(path="@/tasks/_index.md") %}
+{% set resources_url = get_url(path="@/resources/_index.md") %}
+{% set milestones = load_data(path="data/milestones.json") %}
+{% set competencies = load_data(path="data/competencies.json") %}
+{% set tasks = load_data(path="data/tasks.json") %}
+{% set projects = load_data(path="data/projects.json") %}
+{% set resources = load_data(path="data/resources.json") %}
+{% set journal = get_section(path="journal/_index.md") %}
+{% set knowledge = get_section(path="knowledge/_index.md") %}
+
+<h1>{{ section.title }}</h1>
+<search class="mt-8 max-w-3xl" hidden data-site-search>
+  <form>
+    <label class="block font-medium" for="search-query">Search learning records</label>
+    <input class="mt-2 w-full rounded-md border border-line bg-surface px-3 py-2 text-foreground" id="search-query" type="search" name="q" maxlength="160" placeholder="Try linear regression" autocomplete="off">
+  </form>
+  <p class="mt-4 text-sm text-muted" aria-live="polite" data-search-status></p>
+  <ul class="mt-4 grid gap-3" data-search-results></ul>
+</search>
+<noscript><p class="mt-6 text-secondary">Enable JavaScript to search. Use the navigation to browse the records.</p></noscript>
+
+<template data-search-index>
+  {% for milestone in milestones %}
+  {% set objectives = milestone.objectives | join(sep=" ") %}
+  {{ index::record(url=roadmap ~ "#" ~ milestone.id, title=milestone.title, kind="Milestone", description=milestone.description, keywords=milestone.id ~ " " ~ objectives) }}
+  {% endfor %}
+  {% for competency in competencies %}
+  {{ index::record(url=roadmap ~ "#" ~ competency.id, title=competency.title, kind="Competency", description=competency.topic, keywords=competency.id) }}
+  {% endfor %}
+  {% for task in tasks %}
+  {% set criteria = task.acceptance_criteria | join(sep=" ") %}
+  {{ index::record(url=tasks_url ~ "#" ~ task.id, title=task.title, kind="Task", description=task.description, keywords=task.id ~ " " ~ criteria) }}
+  {% endfor %}
+  {% for project in projects %}
+  {% set url = get_url(path="@/projects/" ~ project.id ~ ".md") %}
+  {% set technologies = project.technologies | join(sep=" ") %}
+  {% set objectives = project.objectives | join(sep=" ") %}
+  {{ index::record(url=url, title=project.title, kind="Project", description=project.description, keywords=project.id ~ " " ~ technologies ~ " " ~ objectives) }}
+  {% endfor %}
+  {% for resource in resources %}
+  {{ index::record(url=resources_url ~ "#" ~ resource.id, title=resource.title, kind="Resource", description=resource.domain, keywords=resource.topics | join(sep=" ")) }}
+  {% endfor %}
+  {% for entry in journal.pages %}
+  {{ index::record(url=entry.permalink, title=entry.title, kind="Journal", description=entry.date, keywords=entry.content | striptags) }}
+  {% endfor %}
+  {% for note in knowledge.pages %}
+  {% set description = note.description | default(value="") %}
+  {{ index::record(url=note.permalink, title=note.title, kind="Knowledge", description=description, keywords=note.content | striptags) }}
+  {% endfor %}
+</template>
+{% endblock main %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% import "macros/learning.html" as learning %}
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
+{% block head %}
+<script type="module" src="{{ get_url(path='js/resources.js') }}"></script>
+{% endblock head %}
+{% block main %}
+{% set resources = load_data(path="data/resources.json") %}
+{% set milestones = load_data(path="data/milestones.json") %}
+<h1>{{ section.title }}</h1>
+{% if resources | length %}
+{% set_global topics = [] %}
+{% for resource in resources %}
+  {% set_global topics = topics | concat(with=resource.topics) %}
+{% endfor %}
+<div class="mt-8 max-w-4xl">
+  <fieldset class="panel" data-resource-filters hidden>
+    <legend class="font-semibold">Filter resources</legend>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="filter-field">
+        <label for="resource-domain">Domain</label>
+        <select id="resource-domain" name="domain">
+          <option value="">All domains</option>
+          {% for domain in resources | map(attribute="domain") | unique | sort %}
+          <option value="{{ domain }}">{{ domain }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="resource-topic">Topic</label>
+        <select id="resource-topic" name="topic">
+          <option value="">All topics</option>
+          {% for topic in topics | unique | sort %}
+          <option value="{{ topic }}">{{ topic }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="resource-format">Format</label>
+        <select id="resource-format" name="format">
+          <option value="">All formats</option>
+          {% for format in resources | map(attribute="format") | unique | sort %}
+          <option value="{{ format }}">{{ format | replace(from="_", to=" ") | capitalize }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="resource-milestone">Milestone</label>
+        <select id="resource-milestone" name="milestone">
+          <option value="">All milestones</option>
+          {% for milestone in milestones %}
+          <option value="{{ milestone.id }}">{{ milestone.title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="resource-priority">Priority</label>
+        <select id="resource-priority" name="priority">
+          <option value="">All priorities</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+    </div>
+    <button class="action mt-4" type="button" data-resource-reset>Clear filters</button>
+  </fieldset>
+  <p class="mt-4 text-sm text-muted" aria-live="polite" data-resource-count></p>
+  <p class="panel mt-3 text-secondary" data-resource-empty hidden>No resources match the current filters.</p>
+  {% for domain, entries in resources | group_by(attribute="domain") %}
+  <section class="mt-6" data-resource-group>
+    <h2>{{ domain }}</h2>
+    <ul class="mt-3 grid gap-3">
+      {% for resource in entries %}
+      <li id="{{ resource.id }}" class="panel scroll-mt-4" data-resource data-domain="{{ resource.domain }}" data-format="{{ resource.format }}" data-priority="{{ resource.priority }}">
+        <h3 class="font-medium"><a href="{{ resource.url }}">{{ resource.title }}</a></h3>
+        <p class="mt-2 text-sm text-muted">{{ resource.format | replace(from="_", to=" ") | capitalize }} · {{ resource.priority | capitalize }} priority</p>
+        {% if resource.topics | length %}
+        <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-secondary" aria-label="Topics">
+          {% for topic in resource.topics %}<li data-topic="{{ topic }}">{{ topic }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        {% if resource.milestone_ids | length %}
+        <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label="Related milestones">
+          {% for id in resource.milestone_ids %}
+          {% set milestone = milestones | filter(attribute="id", value=id) | first %}
+          <li data-milestone="{{ id }}">{{ learning::milestone_link(milestone=milestone) }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
+{% else %}
+<p class="panel mt-8 max-w-3xl text-secondary">No learning resources have been recorded yet.</p>
+{% endif %}
+{% endblock main %}

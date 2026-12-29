@@ -1,0 +1,8 @@
+{% macro progress(value, label, empty) %}
+{% if value.total > 0 %}
+<p class="font-mono text-sm text-muted">{{ value.count }}/{{ value.total }} · {{ value.percent }}%</p>
+<progress class="mt-2 block h-2 w-full accent-accent" max="{{ value.total }}" value="{{ value.count }}" aria-label="{{ label }}">{{ value.percent }}%</progress>
+{% else %}
+<p class="text-sm text-muted">{{ empty }}</p>
+{% endif %}
+{% endmacro progress %}

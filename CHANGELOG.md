@@ -1,0 +1,19 @@
+# Changelog
+
+## Unreleased
+
+### Added
+
+- Set up the Rust workspace, Zola site, and Tailwind CSS and TypeScript builds.
+- Added the initial learning records and journal entry, with `journey validate` for data and reference checks.
+- Built the overview, roadmap, journal, filterable task list, and individual project tracking pages.
+- Added competency status filtering, milestone objectives and prerequisites, and links between the roadmap, tasks, projects, and journal entries.
+- Added a filterable learning resource library and a technical knowledge base for Markdown notes.
+- Added site-wide search with shareable query links and results that link directly to learning records.
+- Added `journey analytics generate` to validate source records and write a reproducible analytics snapshot.
+- Added the learning analytics page and wired the overview and site builds to the generated snapshot.
+- Added CLI commands to inspect current focus, progress, tasks, competencies, and projects, and to build the static site.
+- Added dated journal drafts and task completion commands that preserve existing entries, validate dependencies and evidence, and support safe retries.
+- Added GitHub Actions CI for Rust checks, the production build, and internal link and asset validation.
+- Added GitHub Pages deployment from `main` using the artifact from the verified CI build.
+- Documented the branch and commit workflow in [DEVELOPMET.md](DEVELOPMET.md).

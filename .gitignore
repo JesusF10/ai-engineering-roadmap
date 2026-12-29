@@ -228,4 +228,7 @@ __marimo__/
 /static/css/main.css
 /static/js/roadmap.js
 /static/js/tasks.js
+/static/js/resources.js
+/static/js/search.js
 /data/generated/
+/data/.tasks.lock

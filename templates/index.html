@@ -5,12 +5,11 @@
 {% set milestones = load_data(path="data/milestones.json") %}
 {% set projects = load_data(path="data/projects.json") %}
 {% set tasks = load_data(path="data/tasks.json") %}
-{% set competencies = load_data(path="data/competencies.json") %}
+{% set analytics = load_data(path="data/generated/analytics.json") %}
 {% set completed_tasks = tasks | filter(attribute="status", value="completed") %}
-{% set demonstrated = competencies | filter(attribute="status", value="demonstrated") %}
 {% set active_milestone = milestones | filter(attribute="id", value=focus.active_milestone_id) | first %}
 {% set active_project = projects | filter(attribute="id", value=focus.project_id) | first %}
-{% set delivered = active_project.deliverables | filter(attribute="completed", value=true) %}
+{% set deliverables = analytics.projects | filter(attribute="id", value=focus.project_id) | first %}
 {% set journal = get_section(path="journal/_index.md") %}
 
 <h1>{{ config.title }}</h1>
@@ -39,7 +38,7 @@
     <p class="mt-3 text-secondary">{{ active_project.description }}</p>
     <div class="mt-4 flex flex-wrap items-center gap-3">
       {{ learning::status(value=active_project.status) }}
-      {{ learning::progress(count=delivered | length, total=active_project.deliverables | length, label="deliverables complete", empty="No deliverables defined") }}
+      {{ learning::progress(count=deliverables.deliverables.count, total=deliverables.deliverables.total, label="deliverables complete", empty="No deliverables defined") }}
     </div>
   </section>
 
@@ -71,11 +70,11 @@
 
   <section class="panel" aria-labelledby="progress">
     <h2 id="progress">Progress</h2>
-    {% set cancelled_tasks = tasks | filter(attribute="status", value="cancelled") %}
     <ul class="mt-3 grid gap-3">
-      <li>{{ learning::progress(count=demonstrated | length, total=competencies | length, label="competencies demonstrated", empty="No competencies registered") }}</li>
-      <li>{{ learning::progress(count=completed_tasks | length, total=tasks | length - cancelled_tasks | length, label="tasks complete", empty="No actionable tasks registered") }}</li>
+      <li>{{ learning::progress(count=analytics.competencies.count, total=analytics.competencies.total, label="competencies demonstrated", empty="No competencies registered") }}</li>
+      <li>{{ learning::progress(count=analytics.tasks.count, total=analytics.tasks.total, label="tasks complete", empty="No actionable tasks registered") }}</li>
     </ul>
+    <a class="mt-3 inline-block text-sm" href="{{ get_url(path='@/analytics/_index.md') }}">View learning analytics</a>
     <h3 class="mt-6 text-sm font-medium text-foreground">Blockers</h3>
     {% set blocked = tasks | filter(attribute="status", value="blocked") %}
     <ul class="mt-2 grid gap-2 text-sm">

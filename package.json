@@ -6,12 +6,13 @@
   },
   "scripts": {
     "validate": "cargo run --locked --quiet --bin journey -- validate",
+    "analytics": "cargo run --locked --quiet --bin journey -- analytics generate",
     "build:css": "tailwindcss -i assets/styles/main.css -o static/css/main.css --minify",
     "build:js": "tsc --project tsconfig.json",
     "build:assets": "npm run build:css && npm run build:js",
-    "predev": "npm run validate && npm run build:assets",
+    "predev": "npm run analytics && npm run build:assets",
     "dev": "zola serve",
-    "prebuild": "npm run validate && npm run build:assets",
+    "prebuild": "npm run analytics && npm run build:assets",
     "build": "zola build"
   },
   "devDependencies": {

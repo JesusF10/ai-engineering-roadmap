@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:1111. The preview validates the records and compiles the frontend assets at startup. After editing Tailwind or TypeScript sources, run `npm run build:assets` in another terminal.
+Open http://127.0.0.1:1111. The preview validates the records, generates analytics, and compiles the frontend assets at startup. After editing Tailwind or TypeScript sources, run `npm run build:assets` in another terminal. Run `npm run analytics` after editing learning records to refresh the snapshot.
 
 ```sh
 cargo run --locked --bin journey -- validate
@@ -21,7 +21,7 @@ cargo clippy --locked --workspace --all-targets -- -D warnings
 npm run build
 ```
 
-The production build validates records, compiles CSS and JavaScript, and writes the site to `public/`. Use `npm run build -- --base-url https://example.com/subpath` to verify a different hosting path.
+The production build validates records, generates `data/generated/analytics.json`, compiles CSS and JavaScript, and writes the site to `public/`. Use `npm run build -- --base-url https://example.com/subpath` to verify a different hosting path.
 
 ## Repository layout
 
@@ -35,12 +35,41 @@ The production build validates records, compiles CSS and JavaScript, and writes 
 
 Learning statuses live in `data/`. Keep IDs stable and record progress only when there is supporting evidence. Journal entries use `content/journal/YYYY-MM-DD.md` with TOML front matter. Build outputs and compiled assets are generated locally.
 
+## Journey CLI
+
+Run the commands from the repository root. Prefix each example with `cargo run --locked --bin journey --` to run it directly from the workspace.
+
+```sh
+journey status
+journey progress
+journey tasks list
+journey tasks show T-create-repository
+journey skills list
+journey skills show C-M3-linear-regression
+journey projects list
+journey validate
+journey analytics generate
+journey build
+```
+
+The `show` commands print JSON records. `journey build` runs the same pipeline as `npm run build`. If running from another directory, pass `--root /path/to/ai-engineering-roadmap`.
+
+### Record a learning update
+
+Use `journey journal new --date YYYY-MM-DD` to create a draft for the date you report. If a file already exists for that date, update it in place. Add the reported activities and evidence, then remove `draft = true` when the entry is ready for the site and journal counts.
+
+Use `journey tasks complete T-create-repository` once the task meets its acceptance criteria. The command uses your local date, or you can pass `--date YYYY-MM-DD`. Supply `--evidence E-ID` for an existing evidence record. A task can be completed when its dependencies are complete and it has not been cancelled. After the update, run `journey validate` and `journey analytics generate` to refresh the snapshot or run `journey build` to verify the site as well.
+
 ## Using the site
 
 The overview shows the current objective, parallel review, project, and tasks ready to start. A task appears under **Next tasks** when it is marked `to_do`, belongs to the active milestone or current project, and all of its dependencies are complete.
+
+The Analytics page shows demonstrated competencies, project deliverables, completed tasks, and journal frequency. Its activity calendar reflects task completions and recorded evidence. A journal entry on its own contributes only to journal frequency.
 
 Use the Tasks page to filter by status, priority, milestone, or project. The URL carries the selected filters so the view can be reopened or shared. Task and project links lead back to their related records on the site.
 
 Each project is developed in its own GitHub repository, which may be under a different account. The project page here tracks objectives, deliverables, and progress. Set `repository_url` in the project record once the repository exists so readers can find the source code.
 
 When adding a project to `data/projects.json`, add a Markdown page under `content/projects/` named after its ID, such as `P1.md`. Set `extra.project_id` to that ID and give the page a lowercase slug. Keep the project information in the JSON record.
+
+For branch and commit conventions, see [DEVELOPMET.md](DEVELOPMET.md). Project changes are recorded in [CHANGELOG.md](CHANGELOG.md).

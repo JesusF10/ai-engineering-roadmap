@@ -1,10 +1,79 @@
 {% extends "base.html" %}
+{% import "macros/learning.html" as learning %}
 {% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
 {% block main %}
+{% set milestone_ids = page.extra.milestone_ids | default(value=[]) %}
+{% set competency_ids = page.extra.competency_ids | default(value=[]) %}
+{% set project_ids = page.extra.project_ids | default(value=[]) %}
+{% set task_ids = page.extra.completed_task_ids | default(value=[]) %}
+{% set evidence_ids = page.extra.evidence_ids | default(value=[]) %}
+
 <article class="max-w-3xl">
   <a class="text-sm" href="{{ get_url(path='@/journal/_index.md') }}">Learning journal</a>
   <h1 class="mt-5">{{ page.title }}</h1>
   <time class="mt-3 block font-mono text-sm text-muted" datetime="{{ page.date }}">{{ page.date }}</time>
   <div class="prose mt-8">{{ page.content | safe }}</div>
+  {% if milestone_ids | length or competency_ids | length or project_ids | length or task_ids | length or evidence_ids | length %}
+  <aside class="panel mt-8" aria-labelledby="related-records">
+    <h2 id="related-records">Related learning records</h2>
+    <div class="mt-4 grid gap-5 sm:grid-cols-2">
+      {% if milestone_ids | length %}
+      {% set milestones = load_data(path="data/milestones.json") %}
+      <section>
+        <h3 class="font-medium">Milestones</h3>
+        <ul class="mt-2 grid gap-2">
+          {% for id in milestone_ids %}
+          {% set milestone = milestones | filter(attribute="id", value=id) | first %}
+          <li>{{ learning::milestone_link(milestone=milestone) }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+      {% if competency_ids | length %}
+      {% set competencies = load_data(path="data/competencies.json") %}
+      <section>
+        <h3 class="font-medium">Competencies</h3>
+        <ul class="mt-2 grid gap-2">
+          {% for id in competency_ids %}
+          {% set competency = competencies | filter(attribute="id", value=id) | first %}
+          <li>{{ learning::competency_link(competency=competency) }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+      {% if project_ids | length %}
+      {% set projects = load_data(path="data/projects.json") %}
+      <section>
+        <h3 class="font-medium">Projects</h3>
+        <ul class="mt-2 grid gap-2">
+          {% for id in project_ids %}
+          {% set project = projects | filter(attribute="id", value=id) | first %}
+          <li>{{ learning::project_link(project=project) }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+      {% if task_ids | length %}
+      {% set tasks = load_data(path="data/tasks.json") %}
+      <section>
+        <h3 class="font-medium">Completed tasks</h3>
+        <ul class="mt-2 grid gap-2">
+          {% for id in task_ids %}
+          {% set task = tasks | filter(attribute="id", value=id) | first %}
+          <li>{{ learning::task_link(task=task) }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+      {% if evidence_ids | length %}
+      {% set evidence = load_data(path="data/evidence.json") %}
+      <section>
+        <h3 class="font-medium">Evidence</h3>
+        {{ learning::evidence_list(ids=evidence_ids, records=evidence) }}
+      </section>
+      {% endif %}
+    </div>
+  </aside>
+  {% endif %}
 </article>
 {% endblock main %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
+{% block main %}
+<h1>{{ section.title }}</h1>
+{% if section.pages | length %}
+<ul class="mt-8 grid max-w-4xl gap-4">
+  {% for note in section.pages %}
+  <li class="panel">
+    <h2><a href="{{ note.permalink }}">{{ note.title }}</a></h2>
+    {% if note.extra.category %}<p class="mt-2 text-sm text-muted">{{ note.extra.category }}</p>{% endif %}
+    {% if note.description %}<p class="mt-2 text-secondary">{{ note.description }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="panel mt-8 max-w-3xl text-secondary">No technical notes have been published yet.</p>
+{% endif %}
+{% endblock main %}

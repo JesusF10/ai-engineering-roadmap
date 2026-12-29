@@ -5,5 +5,8 @@ edition.workspace = true
 license.workspace = true
 
 [dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
 clap = { version = "4", features = ["derive"] }
 journey-core = { path = "../core" }
+serde_json = { version = "1", features = ["preserve_order"] }
+tempfile = "3"
