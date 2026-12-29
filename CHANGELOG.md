@@ -10,4 +10,5 @@
 - Added competency status filtering, milestone objectives and prerequisites, and links between the roadmap, tasks, projects, and journal entries.
 - Added a filterable learning resource library and a technical knowledge base for Markdown notes.
 - Added site-wide search with shareable query links and results that link directly to learning records.
+- Added `journey analytics generate` to validate source records and write a reproducible analytics snapshot.
 - Documented the branch and commit workflow in [DEVELOPMET.md](DEVELOPMET.md).
