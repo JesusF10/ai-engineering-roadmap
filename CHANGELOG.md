@@ -12,4 +12,5 @@
 - Added site-wide search with shareable query links and results that link directly to learning records.
 - Added `journey analytics generate` to validate source records and write a reproducible analytics snapshot.
 - Added the learning analytics page and wired the overview and site builds to the generated snapshot.
+- Added CLI commands to inspect current focus, progress, tasks, competencies, and projects, and to build the static site.
 - Documented the branch and commit workflow in [DEVELOPMET.md](DEVELOPMET.md).

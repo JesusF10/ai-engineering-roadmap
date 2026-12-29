@@ -35,6 +35,25 @@ The production build validates records, generates `data/generated/analytics.json
 
 Learning statuses live in `data/`. Keep IDs stable and record progress only when there is supporting evidence. Journal entries use `content/journal/YYYY-MM-DD.md` with TOML front matter. Build outputs and compiled assets are generated locally.
 
+## Journey CLI
+
+Run the commands from the repository root. Prefix each example with `cargo run --locked --bin journey --` to run it directly from the workspace.
+
+```sh
+journey status
+journey progress
+journey tasks list
+journey tasks show T-create-repository
+journey skills list
+journey skills show C-M3-linear-regression
+journey projects list
+journey validate
+journey analytics generate
+journey build
+```
+
+The `show` commands print JSON records. `journey build` runs the same pipeline as `npm run build`. If running from another directory, pass `--root /path/to/ai-engineering-roadmap`.
+
 ## Using the site
 
 The overview shows the current objective, parallel review, project, and tasks ready to start. A task appears under **Next tasks** when it is marked `to_do`, belongs to the active milestone or current project, and all of its dependencies are complete.
