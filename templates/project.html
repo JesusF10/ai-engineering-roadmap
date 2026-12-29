@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% import "macros/learning.html" as learning %}
+{% block title %}
+{% set records = load_data(path="data/projects.json") %}
+{% set record = records | filter(attribute="id", value=page.extra.project_id) | first %}
+{{ record.title }} · {{ config.title }}
+{% endblock title %}
+{% block main %}
+{% set projects = load_data(path="data/projects.json") %}
+{% set project = projects | filter(attribute="id", value=page.extra.project_id) | first %}
+{% set milestones = load_data(path="data/milestones.json") %}
+{% set competencies = load_data(path="data/competencies.json") %}
+{% set evidence = load_data(path="data/evidence.json") %}
+{% set all_tasks = load_data(path="data/tasks.json") %}
+{% set tasks = all_tasks | filter(attribute="project_id", value=project.id) %}
+{% set delivered = project.deliverables | filter(attribute="completed", value=true) %}
+{% set evidence_ids = project.evidence_ids | default(value=[]) %}
+
+<a class="text-sm" href="{{ get_url(path='@/projects/_index.md') }}">All projects</a>
+<h1 class="mt-5 max-w-4xl">{{ project.title }}</h1>
+<div class="mt-4 flex flex-wrap items-center gap-3">
+  {{ learning::status(value=project.status) }}
+  {{ learning::progress(count=delivered | length, total=project.deliverables | length, label="deliverables complete", empty="No deliverables defined") }}
+</div>
+<p class="mt-4 max-w-3xl text-secondary">{{ project.description }}</p>
+{% if project.repository_url or project.demo_url %}
+<p class="mt-4 flex flex-wrap gap-4">
+  {% if project.repository_url %}<a href="{{ project.repository_url }}">Repository</a>{% endif %}
+  {% if project.demo_url %}<a href="{{ project.demo_url }}">Demo</a>{% endif %}
+</p>
+{% endif %}
+
+<div class="mt-8 grid gap-5 lg:grid-cols-2">
+  <section class="panel">
+    <h2>Objectives</h2>
+    {{ learning::text_list(items=project.objectives) }}
+    <h3 class="mt-5 font-medium">Completion criteria</h3>
+    {{ learning::text_list(items=project.completion_criteria) }}
+  </section>
+  <section class="panel">
+    <h2>Deliverables</h2>
+    <ul class="mt-3 divide-y divide-line">
+      {% for item in project.deliverables %}
+      <li class="py-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span>{{ item.title }}</span>
+          {% if item.completed %}{{ learning::status(value="completed") }}{% else %}{{ learning::status(value="pending") }}{% endif %}
+        </div>
+        {% set links = item.evidence_ids | default(value=[]) %}
+        {% if links | length %}
+        <ul class="mt-2 grid gap-1 text-sm">
+          {% for id in links %}
+          {% set entry = evidence | filter(attribute="id", value=id) | first %}
+          <li><a href="{{ entry.url }}">{{ entry.title }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% else %}
+      <li class="text-secondary">No deliverables defined.</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="panel">
+    <h2>Roadmap</h2>
+    <ul class="mt-3 grid gap-2">
+      {% for id in project.milestone_ids %}
+      {% set milestone = milestones | filter(attribute="id", value=id) | first %}
+      <li>{{ learning::milestone_link(milestone=milestone) }}</li>
+      {% else %}
+      <li class="text-secondary">No related milestones.</li>
+      {% endfor %}
+    </ul>
+    {% if project.competency_ids | length %}
+    <h3 class="mt-5 font-medium">Competencies</h3>
+    <ul class="mt-2 grid gap-2">
+      {% for id in project.competency_ids %}
+      {% set competency = competencies | filter(attribute="id", value=id) | first %}
+      <li><a href="{{ get_url(path='@/roadmap/_index.md') }}#{{ id }}">{{ competency.title }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if project.technologies | length %}
+    <h3 class="mt-5 font-medium">Technologies</h3>
+    <p class="mt-2 text-secondary">{{ project.technologies | join(sep=", ") }}</p>
+    {% endif %}
+  </section>
+  <section class="panel">
+    <h2>Related tasks</h2>
+    <ul class="mt-3 divide-y divide-line">
+      {% for task in tasks %}
+      <li class="flex flex-wrap items-center justify-between gap-2 py-3">
+        {{ learning::task_link(task=task) }}
+        {{ learning::status(value=task.status) }}
+      </li>
+      {% else %}
+      <li class="text-secondary">No tasks have been linked to this project.</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% if evidence_ids | length or project.architecture_notes or project.evaluation_results or project.lessons_learned %}
+<section class="panel mt-5 max-w-3xl">
+  <h2>Project notes and evidence</h2>
+  {% if project.architecture_notes %}<h3 class="mt-4 font-medium">Architecture</h3><p class="mt-2 whitespace-pre-line text-secondary">{{ project.architecture_notes }}</p>{% endif %}
+  {% if project.evaluation_results %}<h3 class="mt-4 font-medium">Evaluation</h3><p class="mt-2 whitespace-pre-line text-secondary">{{ project.evaluation_results }}</p>{% endif %}
+  {% if project.lessons_learned %}<h3 class="mt-4 font-medium">Lessons learned</h3><p class="mt-2 whitespace-pre-line text-secondary">{{ project.lessons_learned }}</p>{% endif %}
+  {% if evidence_ids | length %}
+  <ul class="mt-3 grid gap-2">
+    {% for id in evidence_ids %}
+    {% set entry = evidence | filter(attribute="id", value=id) | first %}
+    <li><a href="{{ entry.url }}">{{ entry.title }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock main %}

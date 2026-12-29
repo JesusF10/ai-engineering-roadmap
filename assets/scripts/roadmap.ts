@@ -12,9 +12,11 @@ for (const button of document.querySelectorAll<HTMLButtonElement>("button[data-r
 
 function openLinkedMilestone(): void {
   const id = location.hash.slice(1);
-  const milestone = document.getElementById(id)?.closest("details[data-milestone]");
+  const target = document.getElementById(id);
+  const milestone = target?.closest("details[data-milestone]");
   if (milestone instanceof HTMLDetailsElement) {
     milestone.open = true;
+    target?.scrollIntoView();
   }
 }
 

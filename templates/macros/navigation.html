@@ -1,0 +1,4 @@
+{% macro link(path, label, current) %}
+{% set url = get_url(path=path) %}
+<a class="nav-link" href="{{ url }}"{% if current == url %} aria-current="page"{% endif %}>{{ label }}</a>
+{% endmacro link %}

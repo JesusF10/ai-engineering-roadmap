@@ -1,24 +1,104 @@
 {% extends "base.html" %}
+{% import "macros/learning.html" as learning %}
 {% block main %}
 {% set focus = load_data(path="data/focus.json") %}
 {% set milestones = load_data(path="data/milestones.json") %}
 {% set projects = load_data(path="data/projects.json") %}
+{% set tasks = load_data(path="data/tasks.json") %}
+{% set competencies = load_data(path="data/competencies.json") %}
+{% set completed_tasks = tasks | filter(attribute="status", value="completed") %}
+{% set demonstrated = competencies | filter(attribute="status", value="demonstrated") %}
+{% set active_milestone = milestones | filter(attribute="id", value=focus.active_milestone_id) | first %}
+{% set active_project = projects | filter(attribute="id", value=focus.project_id) | first %}
+{% set delivered = active_project.deliverables | filter(attribute="completed", value=true) %}
+{% set journal = get_section(path="journal/_index.md") %}
+
 <h1>{{ config.title }}</h1>
 <div class="prose mt-4">{{ section.content | safe }}</div>
-<section class="panel mt-10 max-w-3xl" aria-labelledby="focus">
-  <h2 id="focus">Current focus</h2>
-  {% for milestone in milestones %}
-    {% if milestone.id == focus.active_milestone_id %}
-      <p class="mt-5"><span class="font-mono text-sm text-muted">{{ milestone.id }}</span>
-        <a class="ml-2" href="{{ get_url(path='@/roadmap/_index.md') }}#{{ milestone.id }}">{{ milestone.title }}</a>
-      </p>
+
+<div class="mt-10 grid gap-5 lg:grid-cols-2">
+  <section class="panel" aria-labelledby="focus">
+    <h2 id="focus">Current focus</h2>
+    <p class="mt-4 font-semibold">{{ learning::milestone_link(milestone=active_milestone) }}</p>
+    <p class="mt-3 text-secondary">{{ focus.objective }}</p>
+    {% if focus.review_milestone_ids | length %}
+    <h3 class="mt-5 text-sm font-medium text-muted">Parallel review</h3>
+    <ul class="mt-2 grid gap-2 text-sm">
+      {% for milestone in milestones %}
+      {% if milestone.id in focus.review_milestone_ids %}
+      <li>{{ learning::milestone_link(milestone=milestone) }}</li>
+      {% endif %}
+      {% endfor %}
+    </ul>
     {% endif %}
-  {% endfor %}
-  <p class="mt-3 text-secondary">{{ focus.objective }}</p>
-  {% for project in projects %}
-    {% if project.id == focus.project_id %}
-      <p class="mt-4 text-sm text-muted">Current project · {{ project.title }}</p>
-    {% endif %}
-  {% endfor %}
+  </section>
+
+  <section class="panel" aria-labelledby="project">
+    <h2 id="project">Current project</h2>
+    <p class="mt-4 font-semibold">{{ learning::project_link(project=active_project) }}</p>
+    <p class="mt-3 text-secondary">{{ active_project.description }}</p>
+    <div class="mt-4 flex flex-wrap items-center gap-3">
+      {{ learning::status(value=active_project.status) }}
+      {{ learning::progress(count=delivered | length, total=active_project.deliverables | length, label="deliverables complete", empty="No deliverables defined") }}
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="next-tasks">
+    <h2 id="next-tasks">Next tasks</h2>
+    {% set ready_count = 0 %}
+    <ul class="mt-3 divide-y divide-line">
+      {% for task in tasks %}
+      {% set task_project_id = task.project_id | default(value="") %}
+      {% if task.status == "to_do" and (task_project_id == focus.project_id or task.milestone_id == focus.active_milestone_id) %}
+        {% set_global ready = true %}
+        {% for dependency in task.dependencies %}
+          {% set dependency_task = completed_tasks | filter(attribute="id", value=dependency) %}
+          {% if dependency_task | length == 0 %}{% set_global ready = false %}{% endif %}
+        {% endfor %}
+        {% if ready %}
+          {% set_global ready_count = ready_count + 1 %}
+          <li class="flex flex-wrap items-center justify-between gap-2 py-3">
+            {{ learning::task_link(task=task) }}
+            <span class="text-sm text-muted">{{ task.priority | capitalize }} priority</span>
+          </li>
+        {% endif %}
+      {% endif %}
+      {% endfor %}
+      {% if ready_count == 0 %}<li class="py-3 text-secondary">No tasks are ready to start in the current focus.</li>{% endif %}
+    </ul>
+    <a class="mt-3 inline-block text-sm" href="{{ get_url(path='@/tasks/_index.md') }}">View all tasks</a>
+  </section>
+
+  <section class="panel" aria-labelledby="progress">
+    <h2 id="progress">Progress</h2>
+    {% set cancelled_tasks = tasks | filter(attribute="status", value="cancelled") %}
+    <ul class="mt-3 grid gap-3">
+      <li>{{ learning::progress(count=demonstrated | length, total=competencies | length, label="competencies demonstrated", empty="No competencies registered") }}</li>
+      <li>{{ learning::progress(count=completed_tasks | length, total=tasks | length - cancelled_tasks | length, label="tasks complete", empty="No actionable tasks registered") }}</li>
+    </ul>
+    <h3 class="mt-6 text-sm font-medium text-foreground">Blockers</h3>
+    {% set blocked = tasks | filter(attribute="status", value="blocked") %}
+    <ul class="mt-2 grid gap-2 text-sm">
+      {% for task in blocked %}
+      <li>{{ learning::task_link(task=task) }}</li>
+      {% else %}
+      <li class="text-muted">No tasks are marked blocked.</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+
+<section class="mt-10" aria-labelledby="recent-journal">
+  <h2 id="recent-journal">Latest journal entries</h2>
+  <ul class="mt-3 divide-y divide-line">
+    {% for entry in journal.pages | slice(end=3) %}
+    <li class="flex flex-wrap items-center justify-between gap-3 py-3">
+      <a href="{{ entry.permalink }}">{{ entry.title }}</a>
+      <time class="font-mono text-sm text-muted" datetime="{{ entry.date }}">{{ entry.date }}</time>
+    </li>
+    {% else %}
+    <li class="py-3 text-secondary">No journal entries yet.</li>
+    {% endfor %}
+  </ul>
 </section>
 {% endblock main %}

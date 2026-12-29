@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% import "macros/learning.html" as learning %}
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
+{% block main %}
+{% set projects = load_data(path="data/projects.json") %}
+{% set focus = load_data(path="data/focus.json") %}
+
+<h1>{{ section.title }}</h1>
+<ul class="mt-8 grid gap-5 md:grid-cols-2">
+  {% for project in projects %}
+  {% set delivered = project.deliverables | filter(attribute="completed", value=true) %}
+  <li class="panel">
+    <div class="flex flex-wrap items-center gap-2">
+      {{ learning::status(value=project.status) }}
+      {% if project.id == focus.project_id %}<span class="text-sm text-accent">Current project</span>{% endif %}
+    </div>
+    <h2 class="mt-4">{{ learning::project_link(project=project) }}</h2>
+    <p class="mt-2 text-secondary">{{ project.description }}</p>
+    <div class="mt-4">
+      {{ learning::progress(count=delivered | length, total=project.deliverables | length, label="deliverables complete", empty="No deliverables defined") }}
+    </div>
+  </li>
+  {% else %}
+  <li class="text-secondary">No projects have been recorded.</li>
+  {% endfor %}
+</ul>
+{% endblock main %}

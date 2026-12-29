@@ -35,4 +35,12 @@ The production build validates records, compiles CSS and JavaScript, and writes 
 
 Learning statuses live in `data/`. Keep IDs stable and record progress only when there is supporting evidence. Journal entries use `content/journal/YYYY-MM-DD.md` with TOML front matter. Build outputs and compiled assets are generated locally.
 
-Phase A includes the initial records, validation, and the overview, roadmap, and journal pages.
+## Using the site
+
+The overview shows the current objective, parallel review, project, and tasks ready to start. A task appears under **Next tasks** when it is marked `to_do`, belongs to the active milestone or current project, and all of its dependencies are complete.
+
+Use the Tasks page to filter by status, priority, milestone, or project. The URL carries the selected filters so the view can be reopened or shared. Task and project links lead back to their related records on the site.
+
+Each project is developed in its own GitHub repository, which may be under a different account. The project page here tracks objectives, deliverables, and progress. Set `repository_url` in the project record once the repository exists so readers can find the source code.
+
+When adding a project to `data/projects.json`, add a Markdown page under `content/projects/` named after its ID, such as `P1.md`. Set `extra.project_id` to that ID and give the page a lowercase slug. Keep the project information in the JSON record.

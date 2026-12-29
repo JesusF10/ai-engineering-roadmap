@@ -1,0 +1,31 @@
+{% macro status(value) %}
+<span class="status" data-status="{{ value }}">{{ value | replace(from="_", to=" ") | capitalize }}</span>
+{% endmacro status %}
+
+{% macro milestone_link(milestone) %}
+<a href="{{ get_url(path="@/roadmap/_index.md") }}#{{ milestone.id }}">{{ milestone.title }}</a>
+{% endmacro milestone_link %}
+
+{% macro project_link(project) %}
+<a href="{{ get_url(path="@/projects/" ~ project.id ~ ".md") }}">{{ project.title }}</a>
+{% endmacro project_link %}
+
+{% macro task_link(task) %}
+<a href="{{ get_url(path="@/tasks/_index.md") }}#{{ task.id }}">{{ task.title }}</a>
+{% endmacro task_link %}
+
+{% macro text_list(items) %}
+<ul class="detail-list">
+  {% for item in items %}
+  <li>{{ item }}</li>
+  {% endfor %}
+</ul>
+{% endmacro text_list %}
+
+{% macro progress(count, total, label, empty) %}
+{% if total > 0 %}
+<p class="font-mono text-sm text-muted">{{ count }}/{{ total }} {{ label }}</p>
+{% else %}
+<p class="text-sm text-muted">{{ empty }}</p>
+{% endif %}
+{% endmacro progress %}

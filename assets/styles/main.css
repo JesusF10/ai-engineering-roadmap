@@ -9,6 +9,9 @@
   --color-secondary: #c0c0c0;
   --color-muted: #a1a1aa;
   --color-accent: #75b7ff;
+  --color-success: #83d7ae;
+  --color-warning: #e5bb78;
+  --color-blocked: #f1a1a1;
 }
 
 @layer base {
@@ -40,6 +43,46 @@
 
   .panel {
     @apply rounded-lg border border-line bg-surface p-5 sm:p-6;
+  }
+
+  .nav-link {
+    @apply inline-block rounded-md px-2.5 py-1.5 text-secondary hover:bg-surface hover:text-foreground;
+  }
+
+  .nav-link[aria-current="page"] {
+    @apply bg-surface font-semibold text-accent;
+  }
+
+  .status {
+    @apply inline-flex rounded-md border border-line px-2 py-0.5 text-xs font-medium text-muted;
+  }
+
+  .status:is([data-status="completed"], [data-status="demonstrated"]) {
+    @apply text-success;
+  }
+
+  .status:is([data-status="in_progress"], [data-status="practiced"]) {
+    @apply text-accent;
+  }
+
+  .status:is([data-status="review"], [data-status="to_do"]) {
+    @apply text-warning;
+  }
+
+  .status[data-status="blocked"] {
+    @apply text-blocked;
+  }
+
+  .filter-field {
+    @apply grid min-w-0 gap-1.5 text-sm text-secondary;
+  }
+
+  .filter-field select {
+    @apply w-full min-w-0 rounded-md border border-line bg-canvas px-2 py-2 text-foreground;
+  }
+
+  .detail-list {
+    @apply mt-2 grid list-disc gap-2 pl-5 text-secondary;
   }
 
   .prose {

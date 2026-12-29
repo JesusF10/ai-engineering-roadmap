@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% import "macros/learning.html" as learning %}
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
+{% block head %}
+<script type="module" src="{{ get_url(path='js/tasks.js') }}"></script>
+{% endblock head %}
+{% block main %}
+{% set tasks = load_data(path="data/tasks.json") %}
+{% set milestones = load_data(path="data/milestones.json") %}
+{% set projects = load_data(path="data/projects.json") %}
+{% set competencies = load_data(path="data/competencies.json") %}
+{% set evidence = load_data(path="data/evidence.json") %}
+
+<h1>{{ section.title }}</h1>
+<div class="mt-8 max-w-4xl" data-task-board>
+  <form class="panel" data-task-filters hidden>
+    <fieldset>
+      <legend class="font-semibold">Filter tasks</legend>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <label class="filter-field">
+          Status
+          <select name="status">
+            <option value="">All statuses</option>
+            <option value="to_do">To do</option>
+            <option value="in_progress">In progress</option>
+            <option value="blocked">Blocked</option>
+            <option value="backlog">Backlog</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </label>
+        <label class="filter-field">
+          Priority
+          <select name="priority">
+            <option value="">All priorities</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+        <label class="filter-field">
+          Milestone
+          <select name="milestone">
+            <option value="">All milestones</option>
+            {% for milestone in milestones %}
+            <option value="{{ milestone.id }}">{{ milestone.title }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="filter-field">
+          Project
+          <select name="project">
+            <option value="">All projects</option>
+            {% for project in projects %}
+            <option value="{{ project.id }}">{{ project.title }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+    </fieldset>
+    <button class="action mt-4" type="reset">Clear filters</button>
+  </form>
+  <p class="mt-4 text-sm text-muted" aria-live="polite" data-task-count hidden></p>
+  <p class="panel mt-3 text-secondary" data-task-empty hidden>No tasks match the current filters.</p>
+  <ul class="mt-4 grid gap-4">
+    {% for task in tasks %}
+    {% set task_project_id = task.project_id | default(value="") %}
+    {% set milestone = milestones | filter(attribute="id", value=task.milestone_id) | first %}
+    <li id="{{ task.id }}" class="panel scroll-mt-4" data-task data-status="{{ task.status }}" data-priority="{{ task.priority }}" data-milestone="{{ task.milestone_id }}" data-project="{{ task_project_id }}">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <h2>{{ task.title }}</h2>
+        {{ learning::status(value=task.status) }}
+      </div>
+      <p class="mt-2 text-sm text-muted">{{ task.priority | capitalize }} priority · {{ learning::milestone_link(milestone=milestone) }}</p>
+      <p class="mt-3 text-secondary">{{ task.description }}</p>
+      <details class="mt-4 border-t border-line pt-3">
+        <summary class="cursor-pointer text-sm text-accent">Task details</summary>
+        <dl class="mt-4 grid gap-4 text-sm sm:grid-cols-2">
+          <div>
+            <dt class="font-medium">Acceptance criteria</dt>
+            <dd>{{ learning::text_list(items=task.acceptance_criteria) }}</dd>
+          </div>
+          {% if task.dependencies | length %}
+          <div>
+            <dt class="font-medium">Dependencies</dt>
+            <dd>
+              <ul class="mt-2 grid gap-1">
+                {% for id in task.dependencies %}
+                {% set dependency = tasks | filter(attribute="id", value=id) | first %}
+                <li>{{ learning::task_link(task=dependency) }} · {{ learning::status(value=dependency.status) }}</li>
+                {% endfor %}
+              </ul>
+            </dd>
+          </div>
+          {% endif %}
+          {% if task_project_id %}
+          {% set project = projects | filter(attribute="id", value=task_project_id) | first %}
+          <div>
+            <dt class="font-medium">Project</dt>
+            <dd class="mt-2">{{ learning::project_link(project=project) }}</dd>
+          </div>
+          {% endif %}
+          {% if task.competency_ids | length %}
+          <div>
+            <dt class="font-medium">Competencies</dt>
+            <dd>
+              <ul class="mt-2 grid gap-1">
+                {% for id in task.competency_ids %}
+                {% set competency = competencies | filter(attribute="id", value=id) | first %}
+                <li><a href="{{ get_url(path='@/roadmap/_index.md') }}#{{ id }}">{{ competency.title }}</a></li>
+                {% endfor %}
+              </ul>
+            </dd>
+          </div>
+          {% endif %}
+          <div>
+            <dt class="font-medium">Dates</dt>
+            <dd class="mt-2 text-secondary">
+              <p>Created <time datetime="{{ task.created_on }}">{{ task.created_on }}</time></p>
+              {% if task.completed_on %}<p>Completed <time datetime="{{ task.completed_on }}">{{ task.completed_on }}</time></p>{% endif %}
+              {% if task.target_on %}<p>Target <time datetime="{{ task.target_on }}">{{ task.target_on }}</time></p>{% endif %}
+            </dd>
+          </div>
+          {% set links = task.evidence_ids | default(value=[]) %}
+          {% if links | length %}
+          <div>
+            <dt class="font-medium">Evidence</dt>
+            <dd>
+              <ul class="mt-2 grid gap-1">
+                {% for id in links %}
+                {% set entry = evidence | filter(attribute="id", value=id) | first %}
+                <li><a href="{{ entry.url }}">{{ entry.title }}</a></li>
+                {% endfor %}
+              </ul>
+            </dd>
+          </div>
+          {% endif %}
+          {% if task.notes %}
+          <div>
+            <dt class="font-medium">Notes</dt>
+            <dd class="mt-2 text-secondary">{{ task.notes }}</dd>
+          </div>
+          {% endif %}
+        </dl>
+      </details>
+    </li>
+    {% else %}
+    <li class="panel text-secondary">No tasks have been recorded.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock main %}
