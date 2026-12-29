@@ -231,3 +231,4 @@ __marimo__/
 /static/js/resources.js
 /static/js/search.js
 /data/generated/
+/data/.tasks.lock

@@ -54,6 +54,12 @@ journey build
 
 The `show` commands print JSON records. `journey build` runs the same pipeline as `npm run build`. If running from another directory, pass `--root /path/to/ai-engineering-roadmap`.
 
+### Record a learning update
+
+Use `journey journal new --date YYYY-MM-DD` to create a draft for the date you report. If a file already exists for that date, update it in place. Add the reported activities and evidence, then remove `draft = true` when the entry is ready for the site and journal counts.
+
+Use `journey tasks complete T-create-repository` once the task meets its acceptance criteria. The command uses your local date, or you can pass `--date YYYY-MM-DD`. Supply `--evidence E-ID` for an existing evidence record. A task can be completed when its dependencies are complete and it has not been cancelled. After the update, run `journey validate` and `journey analytics generate` to refresh the snapshot or run `journey build` to verify the site as well.
+
 ## Using the site
 
 The overview shows the current objective, parallel review, project, and tasks ready to start. A task appears under **Next tasks** when it is marked `to_do`, belongs to the active milestone or current project, and all of its dependencies are complete.

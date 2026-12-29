@@ -168,6 +168,7 @@ pub struct Focus {
 pub struct JournalMetadata {
     pub title: String,
     pub date: NaiveDate,
+    pub draft: bool,
     pub references: JournalReferences,
 }
 

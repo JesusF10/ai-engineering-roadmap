@@ -110,7 +110,7 @@ impl<'a> Analytics<'a> {
                 daily.entry(date).or_default().completed_tasks += 1;
             }
         }
-        for entry in &data.journal {
+        for entry in data.journal.iter().filter(|entry| !entry.draft) {
             month_entry(&mut monthly, entry.date).journal_entries += 1;
         }
         for entry in &data.evidence {

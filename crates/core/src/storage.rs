@@ -71,6 +71,8 @@ fn read_journal(dir: &Path) -> Result<Vec<JournalMetadata>, LoadError> {
         title: String,
         date: toml::value::Datetime,
         #[serde(default)]
+        draft: bool,
+        #[serde(default)]
         extra: JournalReferences,
     }
 
@@ -123,6 +125,7 @@ fn read_journal(dir: &Path) -> Result<Vec<JournalMetadata>, LoadError> {
             Ok(JournalMetadata {
                 title: front.title,
                 date,
+                draft: front.draft,
                 references: front.extra,
             })
         })

@@ -22,6 +22,7 @@ fn excludes_cancelled_tasks_and_separates_evidence_from_journal_frequency() {
     data.tasks[2].completed_on = None;
     data.journal.truncate(1);
     data.journal[0].date = "2027-02-01".parse().unwrap();
+    data.journal[0].draft = false;
     data.evidence.clear();
 
     let analytics = Analytics::from_learning_data(&data);

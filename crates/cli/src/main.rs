@@ -1,3 +1,4 @@
+mod maintenance;
 mod reports;
 
 use std::{
@@ -6,6 +7,7 @@ use std::{
     process::ExitCode,
 };
 
+use chrono::NaiveDate;
 use clap::{Parser, Subcommand};
 use journey_core::{Analytics, LearningData, validate};
 
@@ -31,6 +33,11 @@ enum Command {
     Tasks {
         #[command(subcommand)]
         command: TasksCommand,
+    },
+    /// Manage dated learning journal entries
+    Journal {
+        #[command(subcommand)]
+        command: JournalCommand,
     },
     /// Browse roadmap competencies
     Skills {
@@ -59,6 +66,25 @@ enum TasksCommand {
     List,
     /// Print a task record as JSON
     Show { task_id: String },
+    /// Mark a task complete after its dependencies are complete
+    Complete {
+        task_id: String,
+        /// Completion date. Defaults to the local date
+        #[arg(long, value_parser = maintenance::parse_date)]
+        date: Option<NaiveDate>,
+        /// ID of an existing evidence record. Can be repeated
+        #[arg(long = "evidence")]
+        evidence: Vec<String>,
+    },
+}
+
+#[derive(Subcommand)]
+enum JournalCommand {
+    /// Create a dated draft journal entry
+    New {
+        #[arg(long, value_parser = maintenance::parse_date)]
+        date: NaiveDate,
+    },
 }
 
 #[derive(Subcommand)]
@@ -83,24 +109,31 @@ enum AnalyticsCommand {
 
 fn main() -> ExitCode {
     let args = Args::parse();
-    if matches!(args.command, Command::Build) {
-        return build_site(&args.root);
+    match &args.command {
+        Command::Build => return build_site(&args.root),
+        Command::Journal {
+            command: JournalCommand::New { date },
+        } => {
+            return finish(maintenance::new_journal(&args.root, *date));
+        }
+        Command::Tasks {
+            command:
+                TasksCommand::Complete {
+                    task_id,
+                    date,
+                    evidence,
+                },
+        } => {
+            return finish(maintenance::complete_task(
+                &args.root, task_id, *date, evidence,
+            ));
+        }
+        _ => {}
     }
-    let data = match LearningData::load(&args.root) {
+    let data = match load_validated(&args.root) {
         Ok(data) => data,
-        Err(error) => {
-            eprintln!("{error}");
-            return ExitCode::FAILURE;
-        }
+        Err(error) => return finish(Err(error.into())),
     };
-    let errors = validate(&data);
-    if !errors.is_empty() {
-        eprintln!("Validation failed with {} issue(s):", errors.len());
-        for error in errors {
-            eprintln!("- {error}");
-        }
-        return ExitCode::FAILURE;
-    }
 
     match args.command {
         Command::Status => reports::status(&data),
@@ -154,7 +187,13 @@ fn main() -> ExitCode {
             }
         }
         Command::Validate => print_validation_summary(&data),
-        Command::Build => unreachable!("build runs before loading records"),
+        Command::Build
+        | Command::Journal { .. }
+        | Command::Tasks {
+            command: TasksCommand::Complete { .. },
+        } => {
+            unreachable!("build and maintenance run before reporting")
+        }
         Command::Analytics {
             command: AnalyticsCommand::Generate,
         } => {
@@ -167,6 +206,29 @@ fn main() -> ExitCode {
         }
     }
     ExitCode::SUCCESS
+}
+
+fn load_validated(root: &Path) -> Result<LearningData, String> {
+    let data = LearningData::load(root).map_err(|error| error.to_string())?;
+    let errors = validate(&data);
+    if !errors.is_empty() {
+        return Err(format!(
+            "Validation failed with {} issue(s):\n- {}",
+            errors.len(),
+            errors.join("\n- ")
+        ));
+    }
+    Ok(data)
+}
+
+fn finish(result: Result<(), Box<dyn std::error::Error>>) -> ExitCode {
+    match result {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("{error}");
+            ExitCode::FAILURE
+        }
+    }
 }
 
 fn build_site(root: &Path) -> ExitCode {
