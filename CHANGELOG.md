@@ -15,4 +15,5 @@
 - Added CLI commands to inspect current focus, progress, tasks, competencies, and projects, and to build the static site.
 - Added dated journal drafts and task completion commands that preserve existing entries, validate dependencies and evidence, and support safe retries.
 - Added GitHub Actions CI for Rust checks, the production build, and internal link and asset validation.
+- Added GitHub Pages deployment from `main` using the artifact from the verified CI build.
 - Documented the branch and commit workflow in [DEVELOPMET.md](DEVELOPMET.md).

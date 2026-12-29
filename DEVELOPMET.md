@@ -20,7 +20,7 @@ cargo test --locked --workspace
 cargo run --locked --bin journey -- validate
 ```
 
-For changes that affect the site, run `npm run build` and check the relevant pages and links under the GitHub Pages repository subpath. Test interactive features in a browser. Run `git diff --cached --check` after staging.
+For changes that affect the site, run `npm run build` and `python3 scripts/check_site.py` with Python 3.11 or later. The checker uses the base URL from `zola.toml` and verifies local pages, anchors, and referenced assets. If you override the base URL during the build, pass the same URL to the checker with `--base-url`. Test interactive features in a browser. Run `git diff --cached --check` after staging.
 
 ## Technical notes
 
@@ -30,6 +30,10 @@ Write technical reference notes in `content/knowledge/` as Markdown with TOML fr
 
 Develop each portfolio project in its own GitHub repository. Keep learning records and progress updates here, and link to the project's repository through `repository_url` in `data/projects.json`.
 
-## GitHub Actions
+## CI and GitHub Pages
 
-Local checks are available now. The Phase D plan covers continuous integration and GitHub Pages deployment.
+CI runs on pull requests and pushes to branches other than `main`. The Pages workflow runs the same checks on `main` and deploys the checked `public/` directory after they pass.
+
+In the GitHub repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. After the workflow is on `main`, a push to `main` starts deployment. To rerun it manually, open **Actions → Deploy GitHub Pages → Run workflow** and select `main`. [GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+
+The site URL is configured in `zola.toml`. Update `base_url` if the repository path or custom domain changes.
