@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% import "macros/learning.html" as learning %}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block main %}
+{% set competency_ids = page.extra.competency_ids | default(value=[]) %}
+{% set project_ids = page.extra.project_ids | default(value=[]) %}
+<article class="max-w-3xl">
+  <a class="text-sm" href="{{ get_url(path='@/knowledge/_index.md') }}">Knowledge base</a>
+  <h1 class="mt-5">{{ page.title }}</h1>
+  {% if page.extra.category %}<p class="mt-3 text-sm text-muted">{{ page.extra.category }}</p>{% endif %}
+  {% if page.toc | length %}
+  <nav class="panel mt-8" aria-labelledby="note-contents">
+    <h2 id="note-contents">Contents</h2>
+    <ul class="mt-3 grid gap-2 text-sm">
+      {% for heading in page.toc %}
+      <li><a href="#{{ heading.id }}">{{ heading.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
+  <div class="prose mt-8">{{ page.content | safe }}</div>
+  {% if competency_ids | length or project_ids | length %}
+  <aside class="panel mt-8" aria-labelledby="note-records">
+    <h2 id="note-records">Related learning records</h2>
+    {% if competency_ids | length %}
+    {% set competencies = load_data(path="data/competencies.json") %}
+    <h3 class="mt-4 font-medium">Competencies</h3>
+    <ul class="mt-2 grid gap-2">
+      {% for id in competency_ids %}
+      {% set competency = competencies | filter(attribute="id", value=id) | first %}
+      <li>{{ learning::competency_link(competency=competency) }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if project_ids | length %}
+    {% set projects = load_data(path="data/projects.json") %}
+    <h3 class="mt-4 font-medium">Projects</h3>
+    <ul class="mt-2 grid gap-2">
+      {% for id in project_ids %}
+      {% set project = projects | filter(attribute="id", value=id) | first %}
+      <li>{{ learning::project_link(project=project) }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </aside>
+  {% endif %}
+</article>
+{% endblock main %}

@@ -22,6 +22,10 @@ cargo run --locked --bin journey -- validate
 
 For changes that affect the site, run `npm run build` and check the relevant pages and links under the GitHub Pages repository subpath. Test interactive features in a browser. Run `git diff --cached --check` after staging.
 
+## Technical notes
+
+Write technical reference notes in `content/knowledge/` as Markdown with TOML front matter. Set `title` and optionally `description`. Use `[extra]` for `category`, `competency_ids`, and `project_ids` when they apply. The site builds the contents from Markdown headings and uses the linked records from `data/`.
+
 ## Project repositories
 
 Develop each portfolio project in its own GitHub repository. Keep learning records and progress updates here, and link to the project's repository through `repository_url` in `data/projects.json`.
