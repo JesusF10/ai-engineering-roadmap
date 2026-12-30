@@ -101,9 +101,16 @@ pub fn validate(data: &LearningData) -> Vec<String> {
             &competencies,
         );
         for requirement in &item.competency_requirements {
+            let owner = format!("{}/{}", item.id, requirement.competency_id);
             check.required(
-                &format!("{}/{}", item.id, requirement.competency_id),
+                &owner,
                 &[("required evidence", &requirement.required_evidence)],
+            );
+            check.references(&owner, "evidence", &requirement.evidence_ids, &evidence);
+            check.evidence_required(
+                &owner,
+                requirement.review_status.is_some(),
+                &requirement.evidence_ids,
             );
         }
         check.references(&item.id, "evidence", &item.evidence_ids, &evidence);
@@ -138,7 +145,7 @@ pub fn validate(data: &LearningData) -> Vec<String> {
             &item.id,
             &[("title", &item.title), ("description", &item.description)],
         );
-        check.web_url(&item.id, &item.url);
+        check.evidence_url(&item.id, &item.url);
     }
     let focus = &data.focus;
     check.required("focus", &[("objective", &focus.objective)]);
@@ -285,6 +292,22 @@ impl<'a> Validator<'a> {
         {
             self.errors
                 .push(format!("{owner}: expected an HTTP(S) URL, got {value:?}"));
+        }
+    }
+
+    fn evidence_url(&mut self, owner: &str, value: &str) {
+        let Some(location) = value.strip_prefix("@/") else {
+            self.web_url(owner, value);
+            return;
+        };
+        let (path, fragment) = location.split_once('#').unwrap_or((location, ""));
+        if !path.ends_with(".md")
+            || path.contains(['\\', '?'])
+            || path.split('/').any(|part| matches!(part, "" | "." | ".."))
+            || fragment.contains('#')
+        {
+            self.errors
+                .push(format!("{owner}: invalid evidence content link {value:?}"));
         }
     }
 

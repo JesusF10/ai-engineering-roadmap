@@ -57,7 +57,7 @@
     @apply inline-flex rounded-md border border-line px-2 py-0.5 text-xs font-medium text-muted;
   }
 
-  .status:is([data-status="completed"], [data-status="demonstrated"]) {
+  .status:is([data-status="completed"], [data-status="demonstrated"], [data-status="accepted"]) {
     @apply text-success;
   }
 
@@ -65,11 +65,11 @@
     @apply text-accent;
   }
 
-  .status:is([data-status="review"], [data-status="to_do"]) {
+  .status:is([data-status="review"], [data-status="to_do"], [data-status="pending_review"]) {
     @apply text-warning;
   }
 
-  .status[data-status="blocked"] {
+  .status:is([data-status="blocked"], [data-status="needs_revision"]) {
     @apply text-blocked;
   }
 

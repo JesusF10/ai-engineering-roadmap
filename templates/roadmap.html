@@ -97,6 +97,24 @@
                 </ul>
               </div>
               {% endif %}
+              {% set_global linked_specs = [] %}
+              {% for project in projects %}
+                {% set requirements = project.competency_requirements | default(value=[]) %}
+                {% set matched = requirements | filter(attribute="competency_id", value=skill.id) %}
+                {% if matched | length %}
+                  {% set_global linked_specs = linked_specs | concat(with=project) %}
+                {% endif %}
+              {% endfor %}
+              {% if linked_specs | length %}
+              <div class="mt-2 text-muted">
+                <span class="font-medium">Project specifications</span>
+                <ul class="ml-4 mt-1 list-disc space-y-1">
+                  {% for project in linked_specs %}
+                  <li>{{ learning::requirement_link(project=project, competency_id=skill.id) }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+              {% endif %}
               {% if skill_evidence | length %}
               <div class="mt-2 text-muted">
                 <span class="font-medium">Evidence</span>

@@ -48,9 +48,25 @@
   <dl class="mt-2 divide-y divide-line">
     {% for requirement in requirements %}
     {% set competency = competencies | filter(attribute="id", value=requirement.competency_id) | first %}
-    <div class="py-3">
-      <dt class="font-medium">{{ learning::competency_link(competency=competency) }}</dt>
-      <dd class="mt-1 text-sm text-secondary">{{ requirement.required_evidence }}</dd>
+    {% set submitted = requirement.evidence_ids | default(value=[]) %}
+    <div id="requirement-{{ requirement.competency_id }}" class="scroll-mt-4 py-4">
+      <dt class="flex flex-wrap items-center justify-between gap-2 font-medium">
+        {{ learning::competency_link(competency=competency) }}
+        {% if requirement.review_status %}
+          {{ learning::status(value=requirement.review_status) }}
+        {% elif submitted | length %}
+          {{ learning::status(value="pending_review") }}
+        {% else %}
+          {{ learning::status(value="awaiting_evidence") }}
+        {% endif %}
+      </dt>
+      <dd class="mt-2 text-sm text-secondary">
+        <p>{{ requirement.required_evidence }}</p>
+        {% if submitted | length %}
+        <p class="mt-3 font-medium text-foreground">Submitted evidence</p>
+        {{ learning::evidence_list(ids=submitted, records=evidence) }}
+        {% endif %}
+      </dd>
     </div>
     {% endfor %}
   </dl>
@@ -63,6 +79,10 @@
   </ul>
   {% endif %}
 </section>
+{% endif %}
+
+{% if page.content %}
+<section class="prose mt-8">{{ page.content | safe }}</section>
 {% endif %}
 
 <div class="mt-8 grid gap-5 lg:grid-cols-2">
@@ -86,7 +106,7 @@
         <ul class="mt-2 grid gap-1 text-sm">
           {% for id in links %}
           {% set entry = evidence | filter(attribute="id", value=id) | first %}
-          <li><a href="{{ entry.url }}">{{ entry.title }}</a></li>
+          <li>{{ learning::evidence_link(url=entry.url, title=entry.title) }}</li>
           {% endfor %}
         </ul>
         {% endif %}
@@ -145,7 +165,7 @@
   <ul class="mt-3 grid gap-2">
     {% for id in evidence_ids %}
     {% set entry = evidence | filter(attribute="id", value=id) | first %}
-    <li><a href="{{ entry.url }}">{{ entry.title }}</a></li>
+    <li>{{ learning::evidence_link(url=entry.url, title=entry.title) }}</li>
     {% endfor %}
   </ul>
   {% endif %}

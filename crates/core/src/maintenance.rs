@@ -1,6 +1,11 @@
+use std::collections::HashSet;
+
 use chrono::NaiveDate;
 
-use crate::{LearningData, models::TaskStatus};
+use crate::{
+    LearningData,
+    models::{Task, TaskStatus},
+};
 
 pub struct TaskCompletion {
     pub date: NaiveDate,
@@ -8,6 +13,24 @@ pub struct TaskCompletion {
 }
 
 impl LearningData {
+    pub fn next_tasks(&self) -> impl Iterator<Item = &Task> {
+        let completed: HashSet<_> = self
+            .tasks
+            .iter()
+            .filter(|task| task.status == TaskStatus::Completed)
+            .map(|task| task.id.as_str())
+            .collect();
+        self.tasks.iter().filter(move |task| {
+            matches!(task.status, TaskStatus::ToDo | TaskStatus::Queued)
+                && (task.milestone_id == self.focus.active_milestone_id
+                    || task.project_id.as_ref() == Some(&self.focus.project_id))
+                && task
+                    .dependencies
+                    .iter()
+                    .all(|id| completed.contains(id.as_str()))
+        })
+    }
+
     /// Plan a completion against validated records. An existing matching completion is a no-op.
     pub fn plan_task_completion(
         &self,

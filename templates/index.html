@@ -6,7 +6,6 @@
 {% set projects = load_data(path="data/projects.json") %}
 {% set tasks = load_data(path="data/tasks.json") %}
 {% set analytics = load_data(path="data/generated/analytics.json") %}
-{% set completed_tasks = tasks | filter(attribute="status", value="completed") %}
 {% set active_milestone = milestones | filter(attribute="id", value=focus.active_milestone_id) | first %}
 {% set active_project = projects | filter(attribute="id", value=focus.project_id) | first %}
 {% set deliverables = analytics.projects | filter(attribute="id", value=focus.project_id) | first %}
@@ -44,26 +43,15 @@
 
   <section class="panel" aria-labelledby="next-tasks">
     <h2 id="next-tasks">Next tasks</h2>
-    {% set ready_count = 0 %}
     <ul class="mt-3 divide-y divide-line">
-      {% for task in tasks %}
-      {% set task_project_id = task.project_id | default(value="") %}
-      {% if task.status == "to_do" and (task_project_id == focus.project_id or task.milestone_id == focus.active_milestone_id) %}
-        {% set_global ready = true %}
-        {% for dependency in task.dependencies %}
-          {% set dependency_task = completed_tasks | filter(attribute="id", value=dependency) %}
-          {% if dependency_task | length == 0 %}{% set_global ready = false %}{% endif %}
-        {% endfor %}
-        {% if ready %}
-          {% set_global ready_count = ready_count + 1 %}
-          <li class="flex flex-wrap items-center justify-between gap-2 py-3">
-            {{ learning::task_link(task=task) }}
-            <span class="text-sm text-muted">{{ task.priority | capitalize }} priority</span>
-          </li>
-        {% endif %}
-      {% endif %}
+      {% for task in analytics.next_tasks %}
+      <li class="flex flex-wrap items-center justify-between gap-2 py-3">
+        {{ learning::task_link(task=task) }}
+        <span class="text-sm text-muted">{{ task.priority | capitalize }} priority</span>
+      </li>
+      {% else %}
+      <li class="py-3 text-secondary">No tasks are ready to start in the current focus.</li>
       {% endfor %}
-      {% if ready_count == 0 %}<li class="py-3 text-secondary">No tasks are ready to start in the current focus.</li>{% endif %}
     </ul>
     <a class="mt-3 inline-block text-sm" href="{{ get_url(path='@/tasks/_index.md') }}">View all tasks</a>
   </section>

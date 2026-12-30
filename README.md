@@ -62,7 +62,7 @@ Use `journey tasks complete T-create-repository` once the task meets its accepta
 
 ## Using the site
 
-The overview shows the current objective, parallel review, project, and tasks ready to start. A task appears under **Next tasks** when it is marked `to_do`, belongs to the active milestone or current project, and all of its dependencies are complete.
+The overview and `journey status` show **Next tasks** from the active milestone or current project. A task marked `to_do` or `queued` appears when all its dependencies are complete. Use `queued` for planned follow-up work and `backlog` for work you’re deliberately deferring.
 
 The Analytics page shows demonstrated competencies, project deliverables, completed tasks, and journal frequency. Its activity calendar reflects task completions and recorded evidence. A journal entry on its own contributes only to journal frequency.
 
@@ -71,6 +71,10 @@ Use the Tasks page to filter by status, priority, milestone, or project. The URL
 ## Project specifications
 
 The project pages describe required capabilities, acceptance criteria, and artifacts. Each competency has a specific evidence requirement. Mark a competency demonstrated when you can substantiate it with evidence from the implementation.
+
+Attach submitted evidence to the matching requirement with `evidence_ids`. The site shows it as pending review until you set `review_status` to `accepted` or `needs_revision`. Reviewing an artifact leaves the competency's overall status to be assessed separately.
+
+Use a public HTTP(S) URL for external evidence or a content reference such as `@/projects/P4.md#first-release-scope` for an artifact on this site.
 
 P4 is the first deployed case study. Start by choosing a narrow scientific workflow and an authorized corpus, then define the evaluation before implementing it. Keep P1 to one tested estimator for parallel practice. P3 covers deeper model training as a separate learning track.
 

@@ -14,9 +14,10 @@ fn fixture() -> TempDir {
     fs::create_dir_all(root.join("content/journal")).unwrap();
     let tasks = [
         ("T-first", "to_do", vec![]),
-        ("T-dependent", "backlog", vec!["T-first"]),
+        ("T-dependent", "queued", vec!["T-first"]),
         ("T-independent", "in_progress", vec![]),
         ("T-cancelled", "cancelled", vec![]),
+        ("T-deferred", "backlog", vec!["T-first"]),
     ]
     .map(|(id, status, dependencies)| {
         json!({
@@ -232,4 +233,32 @@ fn concurrent_completions_keep_both_updates() {
     let tasks: Value = serde_json::from_slice(&saved).unwrap();
     assert_eq!(tasks[0]["status"], "completed");
     assert_eq!(tasks[2]["status"], "completed");
+}
+
+#[test]
+fn completion_unlocks_only_queued_follow_ups_for_the_site_and_cli() {
+    let directory = fixture();
+    let root = directory.path();
+
+    let initial = journey(root, &["status"]).output().unwrap();
+    assert!(initial.status.success());
+    let initial = String::from_utf8(initial.stdout).unwrap();
+    assert!(initial.contains("T-first"));
+    assert!(!initial.contains("T-dependent"));
+
+    success(
+        root,
+        &["tasks", "complete", "T-first", "--date", "2026-03-03"],
+    );
+    let current = journey(root, &["status"]).output().unwrap();
+    assert!(current.status.success());
+    let current = String::from_utf8(current.stdout).unwrap();
+    assert!(current.contains("T-dependent"));
+    assert!(!current.contains("T-deferred"));
+
+    success(root, &["analytics", "generate"]);
+    let snapshot = fs::read(root.join("data/generated/analytics.json")).unwrap();
+    let analytics: Value = serde_json::from_slice(&snapshot).unwrap();
+    assert_eq!(analytics["next_tasks"].as_array().unwrap().len(), 1);
+    assert_eq!(analytics["next_tasks"][0]["id"], "T-dependent");
 }

@@ -5,19 +5,27 @@ use serde::Serialize;
 
 use crate::{
     LearningData,
-    models::{Competency, CompetencyStatus, TaskStatus},
+    models::{Competency, CompetencyStatus, Priority, TaskStatus},
 };
 
 #[derive(Serialize)]
 pub struct Analytics<'a> {
     pub competencies: Progress,
     pub tasks: Progress,
+    pub next_tasks: Vec<NextTask<'a>>,
     pub competency_statuses: Vec<StatusCount>,
     pub milestones: Vec<MilestoneProgress<'a>>,
     pub projects: Vec<ProjectProgress<'a>>,
     pub monthly_history: Vec<MonthlyActivity>,
     pub activity_calendar: Option<ActivityCalendar>,
     pub recent_evidence: Vec<DemonstratedEvidence<'a>>,
+}
+
+#[derive(Serialize)]
+pub struct NextTask<'a> {
+    pub id: &'a str,
+    pub title: &'a str,
+    pub priority: Priority,
 }
 
 #[derive(Serialize)]
@@ -180,6 +188,14 @@ impl<'a> Analytics<'a> {
                     .filter(|task| task.status != TaskStatus::Cancelled)
                     .count(),
             ),
+            next_tasks: data
+                .next_tasks()
+                .map(|task| NextTask {
+                    id: &task.id,
+                    title: &task.title,
+                    priority: task.priority,
+                })
+                .collect(),
             competency_statuses,
             milestones,
             projects,

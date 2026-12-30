@@ -14,6 +14,10 @@
 <a href="{{ get_url(path="@/projects/" ~ project.id ~ ".md") }}">{{ project.title }}</a>
 {% endmacro project_link %}
 
+{% macro requirement_link(project, competency_id) %}
+<a href="{{ get_url(path="@/projects/" ~ project.id ~ ".md") }}#requirement-{{ competency_id }}">{{ project.title }}</a>
+{% endmacro requirement_link %}
+
 {% macro task_link(task) %}
 <a href="{{ get_url(path="@/tasks/_index.md") }}#{{ task.id }}">{{ task.title }}</a>
 {% endmacro task_link %}
@@ -23,11 +27,19 @@
 <time class="ml-2 font-mono text-xs text-muted" datetime="{{ entry.date }}">{{ entry.date }}</time>
 {% endmacro journal_link %}
 
+{% macro evidence_link(url, title) %}
+{% if url is starting_with("@/") %}
+<a href="{{ get_url(path=url) }}">{{ title }}</a>
+{% else %}
+<a href="{{ url }}">{{ title }}</a>
+{% endif %}
+{% endmacro evidence_link %}
+
 {% macro evidence_list(ids, records) %}
 <ul class="mt-2 grid gap-2">
   {% for id in ids %}
   {% set entry = records | filter(attribute="id", value=id) | first %}
-  <li><a href="{{ entry.url }}">{{ entry.title }}</a></li>
+  <li>{{ self::evidence_link(url=entry.url, title=entry.title) }}</li>
   {% endfor %}
 </ul>
 {% endmacro evidence_list %}
