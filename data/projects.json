@@ -62,7 +62,8 @@
         "required_evidence": "A versioned specification identifies the intended user, supported questions, out-of-scope requests, corpus rights, and measurable release criteria.",
         "evidence_ids": [
           "E-p4-first-release-scope"
-        ]
+        ],
+        "review_status": "accepted"
       },
       {
         "competency_id": "C-M6-document-chunking",

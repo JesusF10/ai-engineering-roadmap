@@ -24,3 +24,4 @@
 - Reframed portfolio ideas as competency-based project specifications with evidence and acceptance criteria.
 - Prioritized a deployed scientific retrieval and evaluation case study, with a single-estimator Python package for parallel practice.
 - Queued follow-up tasks now appear in the overview and CLI when their dependencies are complete.
+- Reviewed the first P4 planning evidence and clarified how to measure release latency and model cost.
