@@ -14,6 +14,10 @@
 <a href="{{ get_url(path="@/projects/" ~ project.id ~ ".md") }}">{{ project.title }}</a>
 {% endmacro project_link %}
 
+{% macro requirement_link(project, competency_id) %}
+<a href="{{ get_url(path="@/projects/" ~ project.id ~ ".md") }}#requirement-{{ competency_id }}">{{ project.title }}</a>
+{% endmacro requirement_link %}
+
 {% macro task_link(task) %}
 <a href="{{ get_url(path="@/tasks/_index.md") }}#{{ task.id }}">{{ task.title }}</a>
 {% endmacro task_link %}

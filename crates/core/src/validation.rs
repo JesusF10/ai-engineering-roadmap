@@ -101,9 +101,16 @@ pub fn validate(data: &LearningData) -> Vec<String> {
             &competencies,
         );
         for requirement in &item.competency_requirements {
+            let owner = format!("{}/{}", item.id, requirement.competency_id);
             check.required(
-                &format!("{}/{}", item.id, requirement.competency_id),
+                &owner,
                 &[("required evidence", &requirement.required_evidence)],
+            );
+            check.references(&owner, "evidence", &requirement.evidence_ids, &evidence);
+            check.evidence_required(
+                &owner,
+                requirement.review_status.is_some(),
+                &requirement.evidence_ids,
             );
         }
         check.references(&item.id, "evidence", &item.evidence_ids, &evidence);

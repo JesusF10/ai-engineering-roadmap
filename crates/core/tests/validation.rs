@@ -73,7 +73,7 @@ fn rejects_invalid_statuses_and_dates_during_deserialization() {
 
 #[test]
 fn validates_competency_evidence_requirements_for_project_specs() {
-    use journey_core::models::CompetencyRequirement;
+    use journey_core::models::{CompetencyRequirement, EvidenceReview};
 
     let mut data = repository_data();
     let project = &mut data.projects[0];
@@ -83,14 +83,20 @@ fn validates_competency_evidence_requirements_for_project_specs() {
         CompetencyRequirement {
             competency_id: data.competencies[0].id.clone(),
             required_evidence: "An executable test verifies the behavior.".into(),
+            evidence_ids: vec!["E-unknown".into()],
+            review_status: None,
         },
         CompetencyRequirement {
             competency_id: "C-unknown".into(),
             required_evidence: " ".into(),
+            evidence_ids: vec![],
+            review_status: Some(EvidenceReview::Accepted),
         },
         CompetencyRequirement {
             competency_id: data.competencies[0].id.clone(),
             required_evidence: "Duplicate requirement.".into(),
+            evidence_ids: vec![],
+            review_status: None,
         },
     ];
     let errors = validate(&data);
@@ -98,6 +104,11 @@ fn validates_competency_evidence_requirements_for_project_specs() {
         "{id}: unknown competency requirement \"C-unknown\""
     )));
     assert!(errors.contains(&format!("{id}/C-unknown: required evidence is required")));
+    assert!(errors.contains(&format!("{id}/C-unknown: supporting evidence is required")));
+    assert!(errors.contains(&format!(
+        "{id}/{}: unknown evidence \"E-unknown\"",
+        data.competencies[0].id
+    )));
     assert!(errors.contains(&format!(
         "{id}: repeated competency requirement {:?}",
         data.competencies[0].id

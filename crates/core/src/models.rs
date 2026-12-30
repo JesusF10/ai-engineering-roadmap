@@ -41,6 +41,10 @@ statuses!(ProjectStatus {
     Completed,
     Archived
 });
+statuses!(EvidenceReview {
+    Accepted,
+    NeedsRevision
+});
 statuses!(Priority { Low, Medium, High });
 statuses!(ResourceFormat {
     Book,
@@ -130,6 +134,10 @@ pub struct Project {
 pub struct CompetencyRequirement {
     pub competency_id: String,
     pub required_evidence: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub evidence_ids: Vec<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub review_status: Option<EvidenceReview>,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
