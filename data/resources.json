@@ -817,5 +817,26 @@
     ],
     "publication_year": 2026,
     "reading_note": "Use its reliability perspective for a case study that connects a failure, a measured result, and a release decision."
+  },
+  {
+    "id": "R-roadmap-sh-ai-engineer",
+    "title": "Roadmap.sh AI Engineer Roadmap",
+    "url": "https://roadmap.sh/ai-engineer",
+    "domain": "AI engineering",
+    "topics": [
+      "Model APIs",
+      "Context design",
+      "Evaluation",
+      "Observability"
+    ],
+    "milestone_ids": [
+      "M5",
+      "M6",
+      "M7",
+      "M8"
+    ],
+    "format": "documentation",
+    "priority": "medium",
+    "reading_note": "Use as an applied AI topic reference alongside the roadmap’s competency and evidence requirements."
   }
 ]

@@ -658,6 +658,13 @@
     "status": "not_started"
   },
   {
+    "id": "C-M5-streaming-inference",
+    "milestone_id": "M5",
+    "title": "Streaming inference APIs and cancellation",
+    "topic": "Service engineering",
+    "status": "not_started"
+  },
+  {
     "id": "C-M6-tokenization",
     "milestone_id": "M6",
     "title": "Tokenization",
@@ -819,6 +826,34 @@
     "status": "not_started"
   },
   {
+    "id": "C-M6-model-api-integration",
+    "milestone_id": "M6",
+    "title": "Model API integration and failure handling",
+    "topic": "Application workflows",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-context-budgeting",
+    "milestone_id": "M6",
+    "title": "Context selection, token budgets, and compaction",
+    "topic": "Retrieval",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-context-isolation",
+    "milestone_id": "M6",
+    "title": "Context and session isolation",
+    "topic": "Adaptation and safety",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M6-calibrated-evaluation",
+    "milestone_id": "M6",
+    "title": "Human calibration of automated evaluations",
+    "topic": "Application workflows",
+    "status": "not_started"
+  },
+  {
     "id": "C-M7-docker",
     "milestone_id": "M7",
     "title": "Docker",
@@ -948,6 +983,13 @@
     "id": "C-M7-rollback-strategies",
     "milestone_id": "M7",
     "title": "Rollback strategies",
+    "topic": "Operations",
+    "status": "not_started"
+  },
+  {
+    "id": "C-M7-llm-operations",
+    "milestone_id": "M7",
+    "title": "Tracing and monitoring for LLM requests",
     "topic": "Operations",
     "status": "not_started"
   },

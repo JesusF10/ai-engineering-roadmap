@@ -66,7 +66,8 @@
     "priority": "high",
     "milestone_id": "M6",
     "competency_ids": [
-      "C-M6-retrieval-augmented-generation"
+      "C-M6-retrieval-augmented-generation",
+      "C-M6-context-budgeting"
     ],
     "project_id": "P4",
     "dependencies": [
@@ -86,7 +87,8 @@
     "milestone_id": "M5",
     "competency_ids": [
       "C-M5-api-contracts",
-      "C-M6-grounded-generation"
+      "C-M6-grounded-generation",
+      "C-M6-model-api-integration"
     ],
     "project_id": "P4",
     "dependencies": [
@@ -107,7 +109,8 @@
     "competency_ids": [
       "C-M6-grounded-generation",
       "C-M6-llm-evaluation",
-      "C-M7-cost-optimization"
+      "C-M7-cost-optimization",
+      "C-M6-calibrated-evaluation"
     ],
     "project_id": "P4",
     "dependencies": [
