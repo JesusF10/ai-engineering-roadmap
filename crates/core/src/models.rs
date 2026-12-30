@@ -26,6 +26,7 @@ statuses!(CompetencyStatus {
 });
 statuses!(TaskStatus {
     Backlog,
+    Queued,
     ToDo,
     InProgress,
     Blocked,

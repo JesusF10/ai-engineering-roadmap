@@ -1,4 +1,4 @@
-use journey_core::{Analytics, LearningData, models::TaskStatus};
+use journey_core::{Analytics, LearningData};
 
 pub fn status(data: &LearningData) {
     let milestone = &data.focus.active_milestone_id;
@@ -24,19 +24,7 @@ pub fn status(data: &LearningData) {
     }
 
     println!("\nNext tasks");
-    let mut ready = data
-        .tasks
-        .iter()
-        .filter(|task| {
-            task.status == TaskStatus::ToDo
-                && (&task.milestone_id == milestone || task.project_id.as_ref() == Some(project))
-                && task.dependencies.iter().all(|dependency| {
-                    data.tasks
-                        .iter()
-                        .any(|item| item.id == *dependency && item.status == TaskStatus::Completed)
-                })
-        })
-        .peekable();
+    let mut ready = data.next_tasks().peekable();
     if ready.peek().is_none() {
         println!("No tasks are ready to start in the current focus.");
     }

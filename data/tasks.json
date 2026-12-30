@@ -20,7 +20,7 @@
     "id": "T-prepare-scientific-corpus",
     "title": "Prepare a versioned and authorized corpus",
     "description": "Record sources, permissions, versions, and stable passage references. Make ingestion repeatable.",
-    "status": "backlog",
+    "status": "queued",
     "priority": "high",
     "milestone_id": "M6",
     "competency_ids": [
@@ -39,7 +39,7 @@
     "id": "T-define-grounded-evaluation",
     "title": "Define the evaluation set and release thresholds",
     "description": "Write answerable and unanswerable questions with expected sources and an evaluation rubric.",
-    "status": "backlog",
+    "status": "queued",
     "priority": "high",
     "milestone_id": "M6",
     "competency_ids": [
@@ -58,7 +58,7 @@
     "id": "T-compare-retrieval-baselines",
     "title": "Compare retrieval on the same questions",
     "description": "Measure keyword retrieval and one candidate using the same labeled questions.",
-    "status": "backlog",
+    "status": "queued",
     "priority": "high",
     "milestone_id": "M6",
     "competency_ids": [
@@ -77,7 +77,7 @@
     "id": "T-serve-grounded-answers",
     "title": "Serve cited answers and abstentions",
     "description": "Expose a typed endpoint that returns supporting citations and handles insufficient evidence.",
-    "status": "backlog",
+    "status": "queued",
     "priority": "high",
     "milestone_id": "M5",
     "competency_ids": [
@@ -97,7 +97,7 @@
     "id": "T-measure-grounded-answers",
     "title": "Measure response quality, latency, and cost",
     "description": "Run the held-out evaluation and a small release regression suite.",
-    "status": "backlog",
+    "status": "queued",
     "priority": "high",
     "milestone_id": "M6",
     "competency_ids": [
@@ -118,7 +118,7 @@
     "id": "T-deploy-grounded-service",
     "title": "Deploy and observe a small release",
     "description": "Containerize the service, deploy it to one runtime, capture a request trace, and exercise rollback.",
-    "status": "backlog",
+    "status": "queued",
     "priority": "high",
     "milestone_id": "M7",
     "competency_ids": [
@@ -139,7 +139,7 @@
     "id": "T-document-grounded-case-study",
     "title": "Write an evidence-backed case study",
     "description": "Explain the user problem, one trade-off, one failure, and what the evidence supported.",
-    "status": "backlog",
+    "status": "queued",
     "priority": "high",
     "milestone_id": "M8",
     "competency_ids": [

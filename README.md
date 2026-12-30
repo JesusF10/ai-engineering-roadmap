@@ -62,7 +62,7 @@ Use `journey tasks complete T-create-repository` once the task meets its accepta
 
 ## Using the site
 
-The overview shows the current objective, parallel review, project, and tasks ready to start. A task appears under **Next tasks** when it is marked `to_do`, belongs to the active milestone or current project, and all of its dependencies are complete.
+The overview and `journey status` show **Next tasks** from the active milestone or current project. A task marked `to_do` or `queued` appears when all its dependencies are complete. Use `queued` for planned follow-up work and `backlog` for work you’re deliberately deferring.
 
 The Analytics page shows demonstrated competencies, project deliverables, completed tasks, and journal frequency. Its activity calendar reflects task completions and recorded evidence. A journal entry on its own contributes only to journal frequency.
 
