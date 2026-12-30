@@ -74,7 +74,13 @@
       {% for resource in entries %}
       <li id="{{ resource.id }}" class="panel scroll-mt-4" data-resource data-domain="{{ resource.domain }}" data-format="{{ resource.format }}" data-priority="{{ resource.priority }}">
         <h3 class="font-medium"><a href="{{ resource.url }}">{{ resource.title }}</a></h3>
+        {% if resource.authors %}
+        <p class="mt-1 text-sm text-secondary">{{ resource.authors | join(sep=", ") }}{% if resource.publication_year %} · {{ resource.publication_year }}{% endif %}</p>
+        {% endif %}
         <p class="mt-2 text-sm text-muted">{{ resource.format | replace(from="_", to=" ") | capitalize }} · {{ resource.priority | capitalize }} priority</p>
+        {% if resource.reading_note %}
+        <p class="mt-2 text-sm text-secondary">{{ resource.reading_note }}</p>
+        {% endif %}
         {% if resource.topics | length %}
         <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-secondary" aria-label="Topics">
           {% for topic in resource.topics %}<li data-topic="{{ topic }}">{{ topic }}</li>{% endfor %}
