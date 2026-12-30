@@ -86,6 +86,26 @@ pub fn validate(data: &LearningData) -> Vec<String> {
         check.required_list(&item.id, "completion criteria", &item.completion_criteria);
         check.references(&item.id, "milestone", &item.milestone_ids, &milestones);
         check.references(&item.id, "competency", &item.competency_ids, &competencies);
+        if !item.competency_ids.is_empty() && !item.competency_requirements.is_empty() {
+            check.errors.push(format!(
+                "{}: use competency_requirements or competency_ids",
+                item.id
+            ));
+        }
+        check.references(
+            &item.id,
+            "competency requirement",
+            item.competency_requirements
+                .iter()
+                .map(|requirement| &requirement.competency_id),
+            &competencies,
+        );
+        for requirement in &item.competency_requirements {
+            check.required(
+                &format!("{}/{}", item.id, requirement.competency_id),
+                &[("required evidence", &requirement.required_evidence)],
+            );
+        }
         check.references(&item.id, "evidence", &item.evidence_ids, &evidence);
         for url in [&item.repository_url, &item.demo_url].into_iter().flatten() {
             check.web_url(&item.id, url);
@@ -236,7 +256,13 @@ impl<'a> Validator<'a> {
         }
     }
 
-    fn references(&mut self, owner: &str, kind: &str, ids: &[String], allowed: &HashSet<&str>) {
+    fn references<'id>(
+        &mut self,
+        owner: &str,
+        kind: &str,
+        ids: impl IntoIterator<Item = &'id String>,
+        allowed: &HashSet<&str>,
+    ) {
         let mut seen = HashSet::new();
         for id in ids {
             self.reference(owner, kind, id, allowed);
