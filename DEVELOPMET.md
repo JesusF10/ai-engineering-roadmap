@@ -24,7 +24,9 @@ For changes that affect the site, run `npm run build` and `python3 scripts/check
 
 ## Technical notes
 
-Write technical reference notes in `content/knowledge/` as Markdown with TOML front matter. Set `title` and optionally `description`. Use `[extra]` for `category`, `competency_ids`, and `project_ids` when they apply. The site builds the contents from Markdown headings and uses the linked records from `data/`.
+Write technical reference notes in `content/knowledge/` as Markdown with TOML front matter. Set `title` and optionally `description`. Use `[extra]` for `category`, `competency_ids`, `project_ids`, and `resource_ids` when they apply. The site builds the contents from Markdown headings and uses the linked records from `data/`.
+
+For a book note, cite the edition and chapter or page. Explain an idea in your own words, describe where you applied it, and record the result and one limitation. Use an ID from `data/resources.json` to link the book, for example `resource_ids = ["R-book-evals-for-ai-engineers"]`.
 
 ## Project repositories
 

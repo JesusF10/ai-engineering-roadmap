@@ -4,6 +4,7 @@
 {% block main %}
 {% set competency_ids = page.extra.competency_ids | default(value=[]) %}
 {% set project_ids = page.extra.project_ids | default(value=[]) %}
+{% set resource_ids = page.extra.resource_ids | default(value=[]) %}
 <article class="max-w-3xl">
   <a class="text-sm" href="{{ get_url(path='@/knowledge/_index.md') }}">Knowledge base</a>
   <h1 class="mt-5">{{ page.title }}</h1>
@@ -19,7 +20,7 @@
   </nav>
   {% endif %}
   <div class="prose mt-8">{{ page.content | safe }}</div>
-  {% if competency_ids | length or project_ids | length %}
+  {% if competency_ids | length or project_ids | length or resource_ids | length %}
   <aside class="panel mt-8" aria-labelledby="note-records">
     <h2 id="note-records">Related learning records</h2>
     {% if competency_ids | length %}
@@ -39,6 +40,17 @@
       {% for id in project_ids %}
       {% set project = projects | filter(attribute="id", value=id) | first %}
       <li>{{ learning::project_link(project=project) }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if resource_ids | length %}
+    {% set resources = load_data(path="data/resources.json") %}
+    {% set resources_url = get_url(path="@/resources/_index.md") %}
+    <h3 class="mt-4 font-medium">Sources</h3>
+    <ul class="mt-2 grid gap-2">
+      {% for id in resource_ids %}
+      {% set resource = resources | filter(attribute="id", value=id) | first %}
+      <li><a href="{{ resources_url }}#{{ resource.id }}">{{ resource.title }}</a></li>
       {% endfor %}
     </ul>
     {% endif %}

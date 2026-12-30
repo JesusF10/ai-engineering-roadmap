@@ -8,6 +8,7 @@
 {% set resources = load_data(path="data/resources.json") %}
 {% set milestones = load_data(path="data/milestones.json") %}
 <h1>{{ section.title }}</h1>
+<div class="prose mt-4">{{ section.content | safe }}</div>
 {% if resources | length %}
 {% set_global topics = [] %}
 {% for resource in resources %}

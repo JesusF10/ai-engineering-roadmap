@@ -19,6 +19,7 @@
 - Documented the branch and commit workflow in [DEVELOPMET.md](DEVELOPMET.md).
 - Added evidence links and review status to specification requirements, with direct links from the roadmap.
 - Added 31 books with publisher links, reading notes, author search, and milestone associations.
+- Added an eight-milestone reading guide and catalog source links for technical notes.
 
 ### Changed
 
