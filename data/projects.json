@@ -1,11 +1,116 @@
 [
   {
-    "id": "P1",
-    "title": "Machine Learning Library from Scratch",
-    "description": "Develop a NumPy-based ML package and evaluate it against reference implementations.",
+    "id": "P4",
+    "title": "Source-grounded scientific answers",
+    "description": "The first applied AI specification requires a deployed service that answers a narrow scientific question set from a permissioned corpus, cites its sources, and abstains when evidence is insufficient.",
     "objectives": [
-      "Implement classical estimators and PCA",
-      "Test numerical correctness and compare against scikit-learn"
+      "Ingest openly licensed or otherwise authorized scientific documents with source provenance and an update procedure.",
+      "Return structured claims with enough citation detail to verify the supporting passage. Abstain when the corpus cannot support an answer.",
+      "Start with a keyword baseline. Adopt embeddings, hybrid retrieval, or reranking when the evaluation shows a useful improvement.",
+      "Serve the smallest useful workflow through a containerized API with timeouts, bounded retries, and traceable failures. Deploy it to one cloud runtime."
+    ],
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "PostgreSQL",
+      "Docker",
+      "GitHub Actions",
+      "OpenTelemetry",
+      "one cloud runtime",
+      "one model SDK"
+    ],
+    "milestone_ids": [
+      "M1",
+      "M5",
+      "M6",
+      "M7",
+      "M8"
+    ],
+    "status": "planned",
+    "deliverables": [
+      {
+        "id": "D-P4-document-ingestion-and-retrieval",
+        "title": "Corpus manifest, repeatable ingestion, and retrieval baseline",
+        "completed": false
+      },
+      {
+        "id": "D-P4-grounded-answer-evaluation",
+        "title": "Versioned question set, evaluator, and comparison report",
+        "completed": false
+      },
+      {
+        "id": "D-P4-deployment-and-observability",
+        "title": "Deployed API, CI evidence, sample trace, and rollback runbook",
+        "completed": false
+      },
+      {
+        "id": "D-P4-case-study",
+        "title": "English case study with a trade-off and a documented failure",
+        "completed": false
+      }
+    ],
+    "completion_criteria": [
+      "Record release thresholds before selecting the candidate. Run the baseline and candidate on the same held-out answerable and unanswerable questions.",
+      "Report recall at a stated cutoff, citation correctness, abstention behavior, p95 latency, and cost per query. Include dataset size, workload, model and corpus versions, and at least one failure case.",
+      "A clean environment can ingest the corpus and reproduce the evaluation. Pull requests run a small regression suite that fails if a required check regresses.",
+      "A deployed version responds to sample requests, keeps credentials outside source control, and has a tested rollback path. The case study links to verifiable artifacts from the separate implementation repository."
+    ],
+    "competency_requirements": [
+      {
+        "competency_id": "C-M8-requirements-engineering",
+        "required_evidence": "A versioned specification identifies the intended user, supported questions, out-of-scope requests, corpus rights, and measurable release criteria."
+      },
+      {
+        "competency_id": "C-M6-document-chunking",
+        "required_evidence": "Reproducible ingestion preserves source identifiers and passage locations. The evaluation report explains a chunking decision."
+      },
+      {
+        "competency_id": "C-M6-retrieval-augmented-generation",
+        "required_evidence": "A keyword retrieval baseline and one candidate are compared on the same labeled questions using recall at a stated cutoff."
+      },
+      {
+        "competency_id": "C-M6-grounded-generation",
+        "required_evidence": "A held-out report checks claim support, citation correctness, and abstention on unanswerable cases."
+      },
+      {
+        "competency_id": "C-M6-llm-evaluation",
+        "required_evidence": "A versioned evaluation set, rubric, reproducible runner, and failure examples support a baseline-to-candidate comparison."
+      },
+      {
+        "competency_id": "C-M5-api-contracts",
+        "required_evidence": "Contract tests exercise typed input, cited answers, abstention, and predictable errors through the API."
+      },
+      {
+        "competency_id": "C-M5-observability",
+        "required_evidence": "A sample trace connects retrieval and model calls. A runbook explains how to locate and diagnose a failed request."
+      },
+      {
+        "competency_id": "C-M7-ci-cd",
+        "required_evidence": "A recorded CI run validates the API and prevents a known evaluation regression."
+      },
+      {
+        "competency_id": "C-M7-cost-optimization",
+        "required_evidence": "A measured comparison reports p95 latency and estimated cost per query with workload, configuration, and pricing assumptions."
+      },
+      {
+        "competency_id": "C-M7-rollback-strategies",
+        "required_evidence": "An approved release can be redeployed using a documented rollback procedure verified in a test environment."
+      },
+      {
+        "competency_id": "C-M8-technical-communication",
+        "required_evidence": "An English case study explains an architecture trade-off, a reproducible failure, and the change or limitation it revealed."
+      }
+    ]
+  },
+  {
+    "id": "P1",
+    "title": "Reproducible Python estimator",
+    "description": "A compact, installable Python package must demonstrate numerical correctness and reproducible software delivery through one classical estimator on permitted data.",
+    "objectives": [
+      "Expose a typed fit and predict interface for one NumPy-based linear regression estimator.",
+      "Fit with gradient descent and record the objective, assumptions, and numerical limitations.",
+      "Make installation, formatting, linting, type checking, testing, and comparison reproducible from the separate repository."
     ],
     "technologies": [
       "Python",
@@ -21,40 +126,54 @@
       "M2",
       "M3"
     ],
-    "competency_ids": [
-      "C-M1-python-packaging",
-      "C-M3-linear-regression",
-      "C-M3-principal-component-analysis"
-    ],
     "status": "proposed",
     "deliverables": [
       {
         "id": "D-P1-installable-python-package",
-        "title": "Installable Python package",
+        "title": "Locked and installable Python package",
         "completed": false
       },
       {
         "id": "D-P1-tested-estimators-and-pca",
-        "title": "Tested estimators and PCA",
+        "title": "One verified estimator and a focused test suite",
         "completed": false
       },
       {
         "id": "D-P1-documented-benchmarks-and-comparisons",
-        "title": "Documented benchmarks and comparisons",
+        "title": "Reproducible comparison and numerical notes",
         "completed": false
       }
     ],
     "completion_criteria": [
-      "Reproduce installation, tests, and comparisons from the documentation."
+      "A clean checkout installs and runs the documented checks and benchmark.",
+      "Predictions match a known solution and the documented reference comparison within stated tolerances. Failed assumptions and edge cases are explained."
+    ],
+    "competency_requirements": [
+      {
+        "competency_id": "C-M1-python-packaging",
+        "required_evidence": "A clean checkout installs from the lockfile and exposes the typed estimator through its public package interface."
+      },
+      {
+        "competency_id": "C-M1-unit-testing",
+        "required_evidence": "Deterministic tests cover a known solution, prediction shape, invalid inputs, and a numerical edge case."
+      },
+      {
+        "competency_id": "C-M2-gradient-descent",
+        "required_evidence": "A derivation and executable finite-difference check verify the gradient used by the estimator."
+      },
+      {
+        "competency_id": "C-M3-linear-regression",
+        "required_evidence": "A reproducible comparison against scikit-learn explains any difference on a shared held-out dataset."
+      }
     ]
   },
   {
     "id": "P2",
-    "title": "Scientific Machine Learning Application",
-    "description": "Build a scientific analysis application using publishable XPS data or a permitted substitute.",
+    "title": "Reproducible scientific predictions",
+    "description": "A scientific prediction workflow must connect authorized data, a defensible experiment, and a validated inference interface.",
     "objectives": [
-      "Make preprocessing and experiments reproducible",
-      "Serve predictions through an API"
+      "Use publishable XPS data where authorized, or use a documented public or synthetic substitute.",
+      "Separate preparation, training, and held-out evaluation. Serve versioned predictions through a containerized endpoint."
     ],
     "technologies": [
       "Python",
@@ -67,153 +186,203 @@
       "M3",
       "M5"
     ],
-    "competency_ids": [],
     "status": "planned",
     "deliverables": [
       {
         "id": "D-P2-reproducible-experiment",
-        "title": "Reproducible experiment",
+        "title": "Authorized data manifest and reproducible experiment",
         "completed": false
       },
       {
         "id": "D-P2-containerized-prediction-api",
-        "title": "Containerized prediction API",
+        "title": "Containerized inference API and contract tests",
         "completed": false
       }
     ],
     "completion_criteria": [
-      "Evaluate on permitted data and document the evaluation and prediction API."
+      "A clean environment reproduces the baseline and evaluation using documented artifacts and data permissions.",
+      "The API exposes its input contract and model version. Tests cover both valid predictions and invalid requests."
+    ],
+    "competency_requirements": [
+      {
+        "competency_id": "C-M3-data-preprocessing",
+        "required_evidence": "A versioned preprocessing pipeline produces the same features from the same authorized inputs."
+      },
+      {
+        "competency_id": "C-M3-data-leakage",
+        "required_evidence": "A documented split strategy prevents near duplicates or related samples from leaking between training and evaluation."
+      },
+      {
+        "competency_id": "C-M3-error-analysis",
+        "required_evidence": "A held-out report compares a baseline and candidate, describes failure cases, and states the limits of the data."
+      },
+      {
+        "competency_id": "C-M5-input-validation",
+        "required_evidence": "API tests verify schema validation and predictable failures for malformed or unsupported inputs."
+      }
     ]
   },
   {
     "id": "P3",
-    "title": "GPT-style Language Model from Scratch",
-    "description": "Implement a small transformer language model using permitted training data.",
+    "title": "Small language model training and evaluation",
+    "description": "A small language model experiment must explain the behavior of a transformer through measured training, controlled comparisons, and known limitations.",
     "objectives": [
-      "Implement tokenization and transformer blocks",
-      "Train and evaluate generated outputs"
+      "Train a small causal transformer on data with documented permissions and a reproducible split.",
+      "Keep training within a documented compute budget and compare one architectural or optimization choice with a baseline."
     ],
     "technologies": [
       "Python",
       "PyTorch"
     ],
     "milestone_ids": [
-      "M4"
+      "M4",
+      "M6"
     ],
-    "competency_ids": [],
     "status": "planned",
     "deliverables": [
       {
         "id": "D-P3-tokenizer-and-transformer",
-        "title": "Tokenizer and transformer",
+        "title": "Tested tokenizer and causal transformer",
         "completed": false
       },
       {
         "id": "D-P3-training-and-evaluation-pipeline",
-        "title": "Training and evaluation pipeline",
+        "title": "Reproducible training run and evaluation report",
         "completed": false
       }
     ],
     "completion_criteria": [
-      "Report validation metrics and limitations with reproducible instructions."
-    ]
-  },
-  {
-    "id": "P4",
-    "title": "Scientific Literature Assistant",
-    "description": "Build a retrieval-augmented assistant for scientific literature.",
-    "objectives": [
-      "Retrieve and cite relevant documents",
-      "Measure answer quality, latency, and cost"
+      "A documented command reproduces a small run with a fixed configuration and records both training and held-out results.",
+      "The report connects observed failures to dataset, architecture, or optimization choices and documents a measured trade-off."
     ],
-    "technologies": [],
-    "milestone_ids": [
-      "M5",
-      "M6"
-    ],
-    "competency_ids": [],
-    "status": "planned",
-    "deliverables": [
+    "competency_requirements": [
       {
-        "id": "D-P4-document-ingestion-and-retrieval",
-        "title": "Document ingestion and retrieval",
-        "completed": false
+        "competency_id": "C-M6-tokenization",
+        "required_evidence": "Tokenizer tests cover encode/decode behavior and the report explains vocabulary and tokenization trade-offs."
       },
       {
-        "id": "D-P4-grounded-answer-evaluation",
-        "title": "Grounded answer evaluation",
-        "completed": false
+        "competency_id": "C-M4-attention-mechanisms",
+        "required_evidence": "Tests demonstrate that causal masking prevents access to future tokens."
+      },
+      {
+        "competency_id": "C-M4-training-loops",
+        "required_evidence": "A reproducible run records the model configuration, held-out loss, compute budget, and a comparison with a simpler baseline."
       }
-    ],
-    "completion_criteria": [
-      "Evaluate citation grounding and record common failure modes."
     ]
   },
   {
     "id": "P5",
-    "title": "Agentic Data Scientist",
-    "description": "Build an AI agent for exploratory data analysis and reporting.",
+    "title": "Controlled tool-assisted data analysis",
+    "description": "A tool-using workflow must answer bounded analytical questions about approved datasets, make outputs verifiable, and handle unavailable or unauthorized actions safely.",
     "objectives": [
-      "Run analysis tools in a restricted environment",
-      "Evaluate analysis and recovery from errors"
+      "Read approved datasets through a small set of typed tools in a restricted execution environment.",
+      "Return reproducible analytical results with provenance and require human approval for actions outside the normal read-only workflow."
     ],
-    "technologies": [],
+    "technologies": [
+      "Python",
+      "typed tool schemas",
+      "restricted execution environment"
+    ],
     "milestone_ids": [
+      "M5",
       "M6",
-      "M7"
+      "M7",
+      "M8"
     ],
-    "competency_ids": [],
     "status": "planned",
     "deliverables": [
       {
         "id": "D-P5-restricted-analysis-tools",
-        "title": "Restricted analysis tools",
+        "title": "Typed tools, documented permissions, and approval flow",
         "completed": false
       },
       {
         "id": "D-P5-evaluation-and-report-generation",
-        "title": "Evaluation and report generation",
+        "title": "Reproducible reports and task-success evaluation",
         "completed": false
       }
     ],
     "completion_criteria": [
-      "Demonstrate defined permission boundaries and evaluate reports and error recovery."
+      "An evaluation measures report correctness, task success, and error recovery against examples with known results.",
+      "Contract and permission tests show invalid, unauthorized, and cancelled actions stop predictably. The report records limitations of the approved tools."
+    ],
+    "competency_requirements": [
+      {
+        "competency_id": "C-M6-tool-calling",
+        "required_evidence": "Trace and contract tests show deterministic schema validation and routing to authorized tools."
+      },
+      {
+        "competency_id": "C-M6-structured-outputs",
+        "required_evidence": "Schema tests verify reports that identify the data and transformations behind each result."
+      },
+      {
+        "competency_id": "C-M6-ai-application-security",
+        "required_evidence": "Safety tests show denied actions and errors leave data unchanged and are reported to the user."
+      },
+      {
+        "competency_id": "C-M8-human-in-the-loop-systems",
+        "required_evidence": "A recorded review interaction shows an approval request and safe cancellation path."
+      }
     ]
   },
   {
     "id": "P6",
-    "title": "Production AI System",
-    "description": "Deliver an evaluated AI system for a real-world problem.",
+    "title": "Operational readiness for an AI service",
+    "description": "An AI service addressing a defined user problem must demonstrate repeatable releases, measurable quality, safe operation, and handoff to another engineer.",
     "objectives": [
-      "Define requirements and build a deployable system",
-      "Document monitoring, cost, and trade-offs"
+      "Translate a user problem into measurable product, quality, latency, and cost goals.",
+      "Release a versioned service with monitoring, a documented threat model, an incident runbook, and a rollback path."
     ],
-    "technologies": [],
+    "technologies": [
+      "Docker",
+      "CI/CD",
+      "one cloud runtime",
+      "logs, metrics, and traces"
+    ],
     "milestone_ids": [
+      "M5",
       "M7",
       "M8"
     ],
-    "competency_ids": [],
     "status": "planned",
     "deliverables": [
       {
         "id": "D-P6-deployable-ai-application",
-        "title": "Deployable AI application",
+        "title": "Versioned deployment and operational runbook",
         "completed": false
       },
       {
         "id": "D-P6-operational-evaluation",
-        "title": "Operational evaluation",
+        "title": "Quality and operations report with a failure drill",
         "completed": false
       },
       {
         "id": "D-P6-portfolio-case-study",
-        "title": "Portfolio case study",
+        "title": "Case study connecting outcomes and engineering trade-offs",
         "completed": false
       }
     ],
     "completion_criteria": [
-      "Document evaluation, deployment, monitoring, relevant security controls, and operating costs."
+      "Another engineer can deploy, verify, and roll back a release using the runbook.",
+      "The evaluation and monitoring report covers product outcomes, quality, latency, costs, and security limitations. Claims are tied to measured results or marked as unverified."
+    ],
+    "competency_requirements": [
+      {
+        "competency_id": "C-M8-product-oriented-development",
+        "required_evidence": "A case study links a user workflow and agreed success measure to a product change and its observed result."
+      },
+      {
+        "competency_id": "C-M7-monitoring",
+        "required_evidence": "A dashboard and runbook connect quality, latency, errors, and costs to concrete follow-up actions."
+      },
+      {
+        "competency_id": "C-M7-reliability",
+        "required_evidence": "A documented failure drill shows how the service degrades and recovers when a dependency fails."
+      },
+      {
+        "competency_id": "C-M8-engineering-trade-offs",
+        "required_evidence": "A design record compares options using measured quality, cost, and operating constraints."
+      }
     ]
   }
 ]

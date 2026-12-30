@@ -1,8 +1,163 @@
 [
   {
+    "id": "T-specify-grounded-workflow",
+    "title": "Specify the scientific question workflow",
+    "description": "Define the intended user, their question, corpus permissions, and the boundary of the first release.",
+    "status": "to_do",
+    "priority": "high",
+    "milestone_id": "M8",
+    "competency_ids": [
+      "C-M8-requirements-engineering"
+    ],
+    "project_id": "P4",
+    "dependencies": [],
+    "acceptance_criteria": [
+      "A short specification lists supported and out-of-scope questions, a candidate corpus, and measurable release criteria."
+    ],
+    "created_on": "2026-12-29"
+  },
+  {
+    "id": "T-prepare-scientific-corpus",
+    "title": "Prepare a versioned and authorized corpus",
+    "description": "Record sources, permissions, versions, and stable passage references. Make ingestion repeatable.",
+    "status": "backlog",
+    "priority": "high",
+    "milestone_id": "M6",
+    "competency_ids": [
+      "C-M6-document-chunking"
+    ],
+    "project_id": "P4",
+    "dependencies": [
+      "T-specify-grounded-workflow"
+    ],
+    "acceptance_criteria": [
+      "Another reader can reproduce ingestion and trace a passage to a document and page or section."
+    ],
+    "created_on": "2026-12-29"
+  },
+  {
+    "id": "T-define-grounded-evaluation",
+    "title": "Define the evaluation set and release thresholds",
+    "description": "Write answerable and unanswerable questions with expected sources and an evaluation rubric.",
+    "status": "backlog",
+    "priority": "high",
+    "milestone_id": "M6",
+    "competency_ids": [
+      "C-M6-llm-evaluation"
+    ],
+    "project_id": "P4",
+    "dependencies": [
+      "T-prepare-scientific-corpus"
+    ],
+    "acceptance_criteria": [
+      "A versioned set separates development and held-out cases, documents the rubric, and states release thresholds."
+    ],
+    "created_on": "2026-12-29"
+  },
+  {
+    "id": "T-compare-retrieval-baselines",
+    "title": "Compare retrieval on the same questions",
+    "description": "Measure keyword retrieval and one candidate using the same labeled questions.",
+    "status": "backlog",
+    "priority": "high",
+    "milestone_id": "M6",
+    "competency_ids": [
+      "C-M6-retrieval-augmented-generation"
+    ],
+    "project_id": "P4",
+    "dependencies": [
+      "T-define-grounded-evaluation"
+    ],
+    "acceptance_criteria": [
+      "Report recall at a stated cutoff, one retrieval failure, and the evidence for the selected approach."
+    ],
+    "created_on": "2026-12-29"
+  },
+  {
+    "id": "T-serve-grounded-answers",
+    "title": "Serve cited answers and abstentions",
+    "description": "Expose a typed endpoint that returns supporting citations and handles insufficient evidence.",
+    "status": "backlog",
+    "priority": "high",
+    "milestone_id": "M5",
+    "competency_ids": [
+      "C-M5-api-contracts",
+      "C-M6-grounded-generation"
+    ],
+    "project_id": "P4",
+    "dependencies": [
+      "T-compare-retrieval-baselines"
+    ],
+    "acceptance_criteria": [
+      "Contract tests cover answerable, unanswerable, and invalid requests and verify citation structure."
+    ],
+    "created_on": "2026-12-29"
+  },
+  {
+    "id": "T-measure-grounded-answers",
+    "title": "Measure response quality, latency, and cost",
+    "description": "Run the held-out evaluation and a small release regression suite.",
+    "status": "backlog",
+    "priority": "high",
+    "milestone_id": "M6",
+    "competency_ids": [
+      "C-M6-grounded-generation",
+      "C-M6-llm-evaluation",
+      "C-M7-cost-optimization"
+    ],
+    "project_id": "P4",
+    "dependencies": [
+      "T-serve-grounded-answers"
+    ],
+    "acceptance_criteria": [
+      "A report records citation correctness, abstention behavior, p95 latency, cost per query, and limitations. CI runs the regression suite."
+    ],
+    "created_on": "2026-12-29"
+  },
+  {
+    "id": "T-deploy-grounded-service",
+    "title": "Deploy and observe a small release",
+    "description": "Containerize the service, deploy it to one runtime, capture a request trace, and exercise rollback.",
+    "status": "backlog",
+    "priority": "high",
+    "milestone_id": "M7",
+    "competency_ids": [
+      "C-M5-observability",
+      "C-M7-ci-cd",
+      "C-M7-rollback-strategies"
+    ],
+    "project_id": "P4",
+    "dependencies": [
+      "T-measure-grounded-answers"
+    ],
+    "acceptance_criteria": [
+      "A live endpoint passes smoke checks, a trace can be inspected, and a tested rollback procedure is documented."
+    ],
+    "created_on": "2026-12-29"
+  },
+  {
+    "id": "T-document-grounded-case-study",
+    "title": "Write an evidence-backed case study",
+    "description": "Explain the user problem, one trade-off, one failure, and what the evidence supported.",
+    "status": "backlog",
+    "priority": "high",
+    "milestone_id": "M8",
+    "competency_ids": [
+      "C-M8-technical-communication"
+    ],
+    "project_id": "P4",
+    "dependencies": [
+      "T-deploy-grounded-service"
+    ],
+    "acceptance_criteria": [
+      "An English case study links to the implementation, evaluation, and operational artifacts that substantiate its claims."
+    ],
+    "created_on": "2026-12-29"
+  },
+  {
     "id": "T-create-repository",
-    "title": "Create the machine learning library repository",
-    "description": "Set up a dedicated repository for the library.",
+    "title": "Create the estimator package repository",
+    "description": "Set up a separate repository for the implementation of P1.",
     "status": "to_do",
     "priority": "high",
     "milestone_id": "M1",
@@ -12,7 +167,7 @@
     "project_id": "P1",
     "dependencies": [],
     "acceptance_criteria": [
-      "A dedicated repository exists with an initial README."
+      "A dedicated repository has a README with the scope of the single-estimator specification."
     ],
     "created_on": "2026-12-27"
   },
@@ -194,7 +349,7 @@
     "priority": "medium",
     "milestone_id": "M3",
     "competency_ids": [
-      "C-M3-model-calibration"
+      "C-M3-linear-regression"
     ],
     "project_id": "P1",
     "dependencies": [

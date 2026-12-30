@@ -68,8 +68,14 @@ The Analytics page shows demonstrated competencies, project deliverables, comple
 
 Use the Tasks page to filter by status, priority, milestone, or project. The URL carries the selected filters so the view can be reopened or shared. Task and project links lead back to their related records on the site.
 
-Each project is developed in its own GitHub repository, which may be under a different account. The project page here tracks objectives, deliverables, and progress. Set `repository_url` in the project record once the repository exists so readers can find the source code.
+## Project specifications
 
-When adding a project to `data/projects.json`, add a Markdown page under `content/projects/` named after its ID, such as `P1.md`. Set `extra.project_id` to that ID and give the page a lowercase slug. Keep the project information in the JSON record.
+The project pages describe required capabilities, acceptance criteria, and artifacts. Each competency has a specific evidence requirement. Mark a competency demonstrated when you can substantiate it with evidence from the implementation.
+
+P4 is the first deployed case study. Start by choosing a narrow scientific workflow and an authorized corpus, then define the evaluation before implementing it. Keep P1 to one tested estimator for parallel practice. P3 covers deeper model training as a separate learning track.
+
+Develop each implementation in its own GitHub repository, which may be under a different account. Choose the implementation name when you create that repository. Add `repository_url` to the specification once the repository exists.
+
+When adding a specification to `data/projects.json`, use a descriptive capability as the title. Give each `competency_requirements` entry a `competency_id` and `required_evidence`. Add a Markdown page under `content/projects/` named after its ID, such as `P1.md`. Set `extra.project_id` to that ID and give the page a lowercase slug.
 
 For branch and commit conventions, see [DEVELOPMET.md](DEVELOPMET.md). Project changes are recorded in [CHANGELOG.md](CHANGELOG.md).
