@@ -27,11 +27,19 @@
 <time class="ml-2 font-mono text-xs text-muted" datetime="{{ entry.date }}">{{ entry.date }}</time>
 {% endmacro journal_link %}
 
+{% macro evidence_link(url, title) %}
+{% if url is starting_with("@/") %}
+<a href="{{ get_url(path=url) }}">{{ title }}</a>
+{% else %}
+<a href="{{ url }}">{{ title }}</a>
+{% endif %}
+{% endmacro evidence_link %}
+
 {% macro evidence_list(ids, records) %}
 <ul class="mt-2 grid gap-2">
   {% for id in ids %}
   {% set entry = records | filter(attribute="id", value=id) | first %}
-  <li><a href="{{ entry.url }}">{{ entry.title }}</a></li>
+  <li>{{ self::evidence_link(url=entry.url, title=entry.title) }}</li>
   {% endfor %}
 </ul>
 {% endmacro evidence_list %}

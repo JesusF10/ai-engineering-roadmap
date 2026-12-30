@@ -3,7 +3,7 @@
     "id": "T-specify-grounded-workflow",
     "title": "Specify the scientific question workflow",
     "description": "Define the intended user, their question, corpus permissions, and the boundary of the first release.",
-    "status": "to_do",
+    "status": "completed",
     "priority": "high",
     "milestone_id": "M8",
     "competency_ids": [
@@ -14,7 +14,11 @@
     "acceptance_criteria": [
       "A short specification lists supported and out-of-scope questions, a candidate corpus, and measurable release criteria."
     ],
-    "created_on": "2026-12-29"
+    "created_on": "2026-12-29",
+    "completed_on": "2026-12-29",
+    "evidence_ids": [
+      "E-p4-first-release-scope"
+    ]
   },
   {
     "id": "T-prepare-scientific-corpus",

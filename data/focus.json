@@ -4,7 +4,7 @@
     "M2"
   ],
   "project_id": "P4",
-  "objective": "Define one scientific question workflow and an authorized corpus for a small, deployed service that can cite its sources and abstain when the evidence is insufficient.",
+  "objective": "Prepare a versioned photoelectric-effect corpus with verified attribution and passage references for the first retrieval baseline.",
   "considerations": [
     "Keep P1 to one tested estimator and build P4 as the first deployed applied AI case study.",
     "Review existing university coursework before repeating familiar material.",

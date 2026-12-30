@@ -59,7 +59,10 @@
     "competency_requirements": [
       {
         "competency_id": "C-M8-requirements-engineering",
-        "required_evidence": "A versioned specification identifies the intended user, supported questions, out-of-scope requests, corpus rights, and measurable release criteria."
+        "required_evidence": "A versioned specification identifies the intended user, supported questions, out-of-scope requests, corpus rights, and measurable release criteria.",
+        "evidence_ids": [
+          "E-p4-first-release-scope"
+        ]
       },
       {
         "competency_id": "C-M6-document-chunking",

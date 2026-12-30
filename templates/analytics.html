@@ -42,7 +42,7 @@
         <a class="font-medium" href="{{ roadmap_url }}#{{ item.competency_id }}">{{ item.competency_title }}</a>
         <p class="mt-1 text-sm text-muted">
           <time datetime="{{ item.recorded_on }}">{{ item.recorded_on }}</time> ·
-          <a href="{{ item.evidence_url }}">{{ item.evidence_title }}</a>
+          {{ learning::evidence_link(url=item.evidence_url, title=item.evidence_title) }}
         </p>
       </li>
       {% else %}

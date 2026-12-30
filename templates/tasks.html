@@ -130,7 +130,7 @@
               <ul class="mt-2 grid gap-1">
                 {% for id in links %}
                 {% set entry = evidence | filter(attribute="id", value=id) | first %}
-                <li><a href="{{ entry.url }}">{{ entry.title }}</a></li>
+                <li>{{ learning::evidence_link(url=entry.url, title=entry.title) }}</li>
                 {% endfor %}
               </ul>
             </dd>

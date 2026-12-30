@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "id": "E-p4-first-release-scope",
+    "title": "P4 first-release scope and release criteria",
+    "description": "Planning artifact recording the intended user, scientific question, source permissions, and measurable release criteria.",
+    "recorded_on": "2026-12-29",
+    "url": "@/projects/P4.md#first-release-scope"
+  }
+]
