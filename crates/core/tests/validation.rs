@@ -70,3 +70,36 @@ fn rejects_invalid_statuses_and_dates_during_deserialization() {
     task["created_on"] = "2026-02-30".into();
     assert!(serde_json::from_value::<journey_core::models::Task>(task).is_err());
 }
+
+#[test]
+fn validates_competency_evidence_requirements_for_project_specs() {
+    use journey_core::models::CompetencyRequirement;
+
+    let mut data = repository_data();
+    let project = &mut data.projects[0];
+    let id = project.id.clone();
+    project.competency_ids.clear();
+    project.competency_requirements = vec![
+        CompetencyRequirement {
+            competency_id: data.competencies[0].id.clone(),
+            required_evidence: "An executable test verifies the behavior.".into(),
+        },
+        CompetencyRequirement {
+            competency_id: "C-unknown".into(),
+            required_evidence: " ".into(),
+        },
+        CompetencyRequirement {
+            competency_id: data.competencies[0].id.clone(),
+            required_evidence: "Duplicate requirement.".into(),
+        },
+    ];
+    let errors = validate(&data);
+    assert!(errors.contains(&format!(
+        "{id}: unknown competency requirement \"C-unknown\""
+    )));
+    assert!(errors.contains(&format!("{id}/C-unknown: required evidence is required")));
+    assert!(errors.contains(&format!(
+        "{id}: repeated competency requirement {:?}",
+        data.competencies[0].id
+    )));
+}

@@ -108,7 +108,10 @@ pub struct Project {
     pub objectives: Vec<String>,
     pub technologies: Vec<String>,
     pub milestone_ids: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub competency_ids: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub competency_requirements: Vec<CompetencyRequirement>,
     pub status: ProjectStatus,
     pub deliverables: Vec<Deliverable>,
     pub completion_criteria: Vec<String>,
@@ -119,6 +122,13 @@ pub struct Project {
     pub architecture_notes: Option<String>,
     pub evaluation_results: Option<String>,
     pub lessons_learned: Option<String>,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CompetencyRequirement {
+    pub competency_id: String,
+    pub required_evidence: String,
 }
 
 #[derive(Debug, Serialize, Deserialize)]

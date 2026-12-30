@@ -43,7 +43,7 @@
   {% set url = get_url(path="@/projects/" ~ project.id ~ ".md") %}
   {% set technologies = project.technologies | join(sep=" ") %}
   {% set objectives = project.objectives | join(sep=" ") %}
-  {{ index::record(url=url, title=project.title, kind="Project", description=project.description, keywords=project.id ~ " " ~ technologies ~ " " ~ objectives) }}
+  {{ index::record(url=url, title=project.title, kind="Project specification", description=project.description, keywords=project.id ~ " " ~ technologies ~ " " ~ objectives) }}
   {% endfor %}
   {% for resource in resources %}
   {{ index::record(url=resources_url ~ "#" ~ resource.id, title=resource.title, kind="Resource", description=resource.domain, keywords=resource.topics | join(sep=" ")) }}

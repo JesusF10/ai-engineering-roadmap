@@ -17,3 +17,8 @@
 - Added GitHub Actions CI for Rust checks, the production build, and internal link and asset validation.
 - Added GitHub Pages deployment from `main` using the artifact from the verified CI build.
 - Documented the branch and commit workflow in [DEVELOPMET.md](DEVELOPMET.md).
+
+### Changed
+
+- Reframed portfolio ideas as competency-based project specifications with evidence and acceptance criteria.
+- Prioritized a deployed scientific retrieval and evaluation case study, with a single-estimator Python package for parallel practice.
