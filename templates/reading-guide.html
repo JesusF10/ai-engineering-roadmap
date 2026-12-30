@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block main %}
+<article class="max-w-3xl">
+  <a class="text-sm" href="{{ get_url(path='@/resources/_index.md') }}">Learning resources</a>
+  <h1 class="mt-5">{{ page.title }}</h1>
+  <nav class="panel mt-8" aria-labelledby="reading-contents">
+    <h2 id="reading-contents">Contents</h2>
+    <ul class="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+      {% for heading in page.toc %}
+      <li><a href="#{{ heading.id }}">{{ heading.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="prose mt-8 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">{{ page.content | safe }}</div>
+</article>
+{% endblock main %}

@@ -161,6 +161,10 @@ pub struct Resource {
     pub milestone_ids: Vec<String>,
     pub format: ResourceFormat,
     pub priority: Priority,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub authors: Vec<String>,
+    pub publication_year: Option<u16>,
+    pub reading_note: Option<String>,
 }
 
 #[derive(Debug, Serialize, Deserialize)]

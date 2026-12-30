@@ -104,6 +104,18 @@
       {
         "competency_id": "C-M8-technical-communication",
         "required_evidence": "An English case study explains an architecture trade-off, a reproducible failure, and the change or limitation it revealed."
+      },
+      {
+        "competency_id": "C-M6-model-api-integration",
+        "required_evidence": "An integration test shows schema-valid responses and predictable handling of a model timeout or rate limit."
+      },
+      {
+        "competency_id": "C-M6-context-budgeting",
+        "required_evidence": "An evaluation compares a documented context budget with the retrieval baseline and explains one citation or abstention failure."
+      },
+      {
+        "competency_id": "C-M6-calibrated-evaluation",
+        "required_evidence": "Compare automated grades with a small human-rated sample and document a disagreement-driven rubric or regression-test change."
       }
     ]
   },
@@ -326,6 +338,10 @@
       {
         "competency_id": "C-M8-human-in-the-loop-systems",
         "required_evidence": "A recorded review interaction shows an approval request and safe cancellation path."
+      },
+      {
+        "competency_id": "C-M6-context-isolation",
+        "required_evidence": "A test with two separate sessions verifies that conversation history and tool results remain scoped to the originating session."
       }
     ]
   },
@@ -386,6 +402,10 @@
       {
         "competency_id": "C-M8-engineering-trade-offs",
         "required_evidence": "A design record compares options using measured quality, cost, and operating constraints."
+      },
+      {
+        "competency_id": "C-M7-llm-operations",
+        "required_evidence": "Show a trace and use quality, latency, error, and cost metrics to justify one operational decision."
       }
     ]
   }

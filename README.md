@@ -68,6 +68,8 @@ The Analytics page shows demonstrated competencies, project deliverables, comple
 
 Use the Tasks page to filter by status, priority, milestone, or project. The URL carries the selected filters so the view can be reopened or shared. Task and project links lead back to their related records on the site.
 
+Use the [reading guide](content/resources/reading-guide.md) to choose books by milestone. The Knowledge base supports book notes linked to their sources, competencies, and projects.
+
 ## Project specifications
 
 The project pages describe required capabilities, acceptance criteria, and artifacts. Each competency has a specific evidence requirement. Mark a competency demonstrated when you can substantiate it with evidence from the implementation.

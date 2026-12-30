@@ -46,7 +46,11 @@
   {{ index::record(url=url, title=project.title, kind="Project specification", description=project.description, keywords=project.id ~ " " ~ technologies ~ " " ~ objectives) }}
   {% endfor %}
   {% for resource in resources %}
-  {{ index::record(url=resources_url ~ "#" ~ resource.id, title=resource.title, kind="Resource", description=resource.domain, keywords=resource.topics | join(sep=" ")) }}
+  {% set authors = resource.authors | default(value=[]) | join(sep=" ") %}
+  {% set topics = resource.topics | join(sep=" ") %}
+  {% set note = resource.reading_note | default(value="") %}
+  {% set kind = resource.format | replace(from="_", to=" ") | capitalize %}
+  {{ index::record(url=resources_url ~ "#" ~ resource.id, title=resource.title, kind=kind, description=resource.domain, keywords=authors ~ " " ~ topics ~ " " ~ note) }}
   {% endfor %}
   {% for entry in journal.pages %}
   {{ index::record(url=entry.permalink, title=entry.title, kind="Journal", description=entry.date, keywords=entry.content | striptags) }}

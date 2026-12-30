@@ -18,6 +18,9 @@
 - Added GitHub Pages deployment from `main` using the artifact from the verified CI build.
 - Documented the branch and commit workflow in [DEVELOPMET.md](DEVELOPMET.md).
 - Added evidence links and review status to specification requirements, with direct links from the roadmap.
+- Added 31 books with publisher links, reading notes, author search, and milestone associations.
+- Added an eight-milestone reading guide and catalog source links for technical notes.
+- Added a Roadmap.sh companion and competencies for model APIs, context engineering, evaluation, and LLM operations.
 
 ### Changed
 

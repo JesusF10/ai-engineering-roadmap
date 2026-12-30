@@ -107,5 +107,736 @@
     ],
     "format": "course",
     "priority": "medium"
+  },
+  {
+    "id": "R-book-ai-agents-definitive-guide",
+    "title": "AI Agents: The Definitive Guide",
+    "url": "https://www.oreilly.com/people/nicole-koenigstein/",
+    "domain": "Generative AI",
+    "topics": [
+      "Agents",
+      "Evaluation",
+      "Production workflows"
+    ],
+    "milestone_ids": [
+      "M6",
+      "M7",
+      "M8"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "Nicole Koenigstein"
+    ],
+    "reading_note": "O’Reilly lists this title as forthcoming on the author’s profile. Check the edition before following code or chapter references."
+  },
+  {
+    "id": "R-book-ai-engineering",
+    "title": "AI Engineering: Building Applications with Foundation Models",
+    "url": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/",
+    "domain": "AI engineering",
+    "topics": [
+      "LLM applications",
+      "Evaluation",
+      "Retrieval",
+      "Model selection"
+    ],
+    "milestone_ids": [
+      "M6",
+      "M7",
+      "M8"
+    ],
+    "format": "book",
+    "priority": "high",
+    "authors": [
+      "Chip Huyen"
+    ],
+    "publication_year": 2024,
+    "reading_note": "Start with evaluation and retrieval for P4. Turn the design trade-offs into a short decision record."
+  },
+  {
+    "id": "R-book-building-ai-powered-products",
+    "title": "Building AI-Powered Products",
+    "url": "https://www.oreilly.com/library/view/building-ai-powered-products/9781098152697/",
+    "domain": "AI engineering",
+    "topics": [
+      "Product development",
+      "Requirements",
+      "Product metrics"
+    ],
+    "milestone_ids": [
+      "M8"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "Marily Nika"
+    ],
+    "publication_year": 2025,
+    "reading_note": "Use it to connect a user problem, a product metric, and an iteration in the case study."
+  },
+  {
+    "id": "R-book-generative-ai-services-fastapi",
+    "title": "Building Generative AI Services with FastAPI",
+    "url": "https://www.oreilly.com/library/view/building-generative-ai/9781098160296/",
+    "domain": "Backend engineering",
+    "topics": [
+      "FastAPI",
+      "API contracts",
+      "Retrieval",
+      "Deployment"
+    ],
+    "milestone_ids": [
+      "M5",
+      "M6",
+      "M7"
+    ],
+    "format": "book",
+    "priority": "high",
+    "authors": [
+      "Alireza Parandeh"
+    ],
+    "publication_year": 2025,
+    "reading_note": "Read when building the P4 endpoint. Practice typed responses, validation, and failure handling."
+  },
+  {
+    "id": "R-book-clean-code-python",
+    "title": "Clean Code Principles and Patterns, Python Edition",
+    "url": "https://leanpub.com/cleancodeprinciplesandpatternspythonedition",
+    "domain": "Python engineering",
+    "topics": [
+      "Refactoring",
+      "Code quality",
+      "Testing"
+    ],
+    "milestone_ids": [
+      "M1"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "Petri Silen"
+    ],
+    "reading_note": "Apply one maintainability principle to an existing P1 module and compare the result with its tests."
+  },
+  {
+    "id": "R-book-data-engineering-design-patterns",
+    "title": "Data Engineering Design Patterns",
+    "url": "https://www.oreilly.com/library/view/data-engineering-design/9781098165826/",
+    "domain": "Data engineering",
+    "topics": [
+      "Ingestion",
+      "Data quality",
+      "Reproducibility"
+    ],
+    "milestone_ids": [
+      "M5",
+      "M6",
+      "M7"
+    ],
+    "format": "book",
+    "priority": "high",
+    "authors": [
+      "Bartosz Konieczny"
+    ],
+    "publication_year": 2025,
+    "reading_note": "Use the ingestion and data quality patterns to design a repeatable corpus pipeline."
+  },
+  {
+    "id": "R-book-deep-learning-goodfellow",
+    "title": "Deep Learning",
+    "url": "https://www.deeplearningbook.org/",
+    "domain": "Deep learning",
+    "topics": [
+      "Optimization",
+      "Neural networks",
+      "Regularization"
+    ],
+    "milestone_ids": [
+      "M2",
+      "M4"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "Ian Goodfellow",
+      "Yoshua Bengio",
+      "Aaron Courville"
+    ],
+    "publication_year": 2016,
+    "reading_note": "Use the author-hosted text for durable theory. Use current PyTorch documentation for implementation."
+  },
+  {
+    "id": "R-book-deep-learning-for-finance",
+    "title": "Deep Learning for Finance",
+    "url": "https://www.oreilly.com/library/view/deep-learning-for/9781098148386/",
+    "domain": "Finance",
+    "topics": [
+      "Deep learning",
+      "Time series",
+      "Financial data"
+    ],
+    "milestone_ids": [
+      "M3",
+      "M4"
+    ],
+    "format": "book",
+    "priority": "low",
+    "authors": [
+      "Sofien Kaabar"
+    ],
+    "publication_year": 2024,
+    "reading_note": "Optional specialization in financial time series. Focus on evaluation design and leakage risks."
+  },
+  {
+    "id": "R-book-evals-for-ai-engineers",
+    "title": "Evals for AI Engineers",
+    "url": "https://www.oreilly.com/library/view/evals-for-ai/9798341660717/",
+    "domain": "AI engineering",
+    "topics": [
+      "Evaluation",
+      "Rubrics",
+      "Error analysis",
+      "Regression testing"
+    ],
+    "milestone_ids": [
+      "M6",
+      "M7",
+      "M8"
+    ],
+    "format": "book",
+    "priority": "high",
+    "authors": [
+      "Shreya Shankar",
+      "Hamel Husain"
+    ],
+    "publication_year": 2026,
+    "reading_note": "Use it to define answerable and unanswerable cases, write a grading rubric, and turn failures into regression tests."
+  },
+  {
+    "id": "R-book-fundamentals-of-data-engineering",
+    "title": "Fundamentals of Data Engineering",
+    "url": "https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/",
+    "domain": "Data engineering",
+    "topics": [
+      "Data lifecycle",
+      "Ingestion",
+      "Governance",
+      "Storage"
+    ],
+    "milestone_ids": [
+      "M5",
+      "M7"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "Joe Reis",
+      "Matt Housley"
+    ],
+    "publication_year": 2022,
+    "reading_note": "Read selectively for the data lifecycle, especially provenance, access, and operational ownership."
+  },
+  {
+    "id": "R-book-hands-on-apis-fastapi",
+    "title": "Hands-On APIs for AI and Data Science",
+    "url": "https://www.oreilly.com/library/view/hands-on-apis-for/9781098164409/",
+    "domain": "Backend engineering",
+    "topics": [
+      "FastAPI",
+      "API contracts",
+      "Testing"
+    ],
+    "milestone_ids": [
+      "M5"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "Ryan Day"
+    ],
+    "publication_year": 2025,
+    "reading_note": "Use as an alternative FastAPI reference for request schemas, service boundaries, and tests."
+  },
+  {
+    "id": "R-book-hands-on-large-language-models",
+    "title": "Hands-On Large Language Models",
+    "url": "https://www.oreilly.com/library/view/hands-on-large-language/9781098150952/",
+    "domain": "Generative AI",
+    "topics": [
+      "Embeddings",
+      "Semantic search",
+      "Retrieval",
+      "Transformers"
+    ],
+    "milestone_ids": [
+      "M4",
+      "M6"
+    ],
+    "format": "book",
+    "priority": "high",
+    "authors": [
+      "Jay Alammar",
+      "Maarten Grootendorst"
+    ],
+    "publication_year": 2024,
+    "reading_note": "Use embeddings and semantic search to design a candidate to compare with P4’s keyword baseline."
+  },
+  {
+    "id": "R-book-nlp-with-transformers",
+    "title": "Natural Language Processing with Transformers, Revised Edition",
+    "url": "https://www.oreilly.com/library/view/natural-language-processing/9781098136789/",
+    "domain": "Generative AI",
+    "topics": [
+      "Transformers",
+      "Tokenization",
+      "Fine-tuning"
+    ],
+    "milestone_ids": [
+      "M4",
+      "M6"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "Lewis Tunstall",
+      "Leandro von Werra",
+      "Thomas Wolf"
+    ],
+    "publication_year": 2022,
+    "reading_note": "Read for tokenization and transformer workflows. Check API examples against the current Hugging Face documentation."
+  },
+  {
+    "id": "R-book-practical-mlops",
+    "title": "Practical MLOps",
+    "url": "https://www.oreilly.com/library/view/practical-mlops/9781098103002/",
+    "domain": "MLOps",
+    "topics": [
+      "Deployment",
+      "CI/CD",
+      "Monitoring"
+    ],
+    "milestone_ids": [
+      "M7"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "Noah Gift",
+      "Alfredo Deza"
+    ],
+    "publication_year": 2021,
+    "reading_note": "Use the operational patterns around CI, packaging, and monitoring. Check platform examples against current documentation."
+  },
+  {
+    "id": "R-book-prompt-engineering-generative-ai",
+    "title": "Prompt Engineering for Generative AI",
+    "url": "https://www.oreilly.com/library/view/prompt-engineering-for/9781098153427/",
+    "domain": "Generative AI",
+    "topics": [
+      "Prompting",
+      "Structured outputs",
+      "Evaluation"
+    ],
+    "milestone_ids": [
+      "M6"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "James Phoenix",
+      "Mike Taylor"
+    ],
+    "publication_year": 2024,
+    "reading_note": "Use as a pattern reference after you have a baseline. Check one prompt change against a fixed evaluation set."
+  },
+  {
+    "id": "R-book-prompt-engineering-llms",
+    "title": "Prompt Engineering for LLMs",
+    "url": "https://www.oreilly.com/library/view/prompt-engineering-for/9781098156145/",
+    "domain": "Generative AI",
+    "topics": [
+      "Prompting",
+      "Context design",
+      "Tool calling"
+    ],
+    "milestone_ids": [
+      "M6"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "John Berryman",
+      "Albert Ziegler"
+    ],
+    "publication_year": 2024,
+    "reading_note": "Compare two context designs on the same cited-answer and abstention cases."
+  },
+  {
+    "id": "R-book-python-polars",
+    "title": "Python Polars: The Definitive Guide",
+    "url": "https://www.oreilly.com/library/view/python-polars-the/9781098156077/",
+    "domain": "Data engineering",
+    "topics": [
+      "DataFrames",
+      "Data quality",
+      "Lazy execution"
+    ],
+    "milestone_ids": [
+      "M1",
+      "M3",
+      "M7"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "Jeroen Janssens",
+      "Thijs Nieuwdorp"
+    ],
+    "publication_year": 2025,
+    "reading_note": "Practice one tabular validation or evaluation-report transform with a reproducible input."
+  },
+  {
+    "id": "R-book-reinforcement-learning-finance",
+    "title": "Reinforcement Learning for Finance",
+    "url": "https://www.oreilly.com/library/view/reinforcement-learning-for/9781098169169/",
+    "domain": "Finance",
+    "topics": [
+      "Reinforcement learning",
+      "Simulation",
+      "Financial data"
+    ],
+    "milestone_ids": [
+      "M4"
+    ],
+    "format": "book",
+    "priority": "low",
+    "authors": [
+      "Yves Hilpisch"
+    ],
+    "publication_year": 2024,
+    "reading_note": "Optional specialization. Save it for a separate simulation and evaluation exercise."
+  },
+  {
+    "id": "R-book-terraform-cookbook",
+    "title": "Terraform Cookbook",
+    "url": "https://www.oreilly.com/library/view/terraform-cookbook/9798341639140/",
+    "domain": "MLOps",
+    "topics": [
+      "Infrastructure as code",
+      "Cloud deployment",
+      "Configuration"
+    ],
+    "milestone_ids": [
+      "M7"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "Kerim Satirli",
+      "Taylor Dolezal"
+    ],
+    "publication_year": 2025,
+    "reading_note": "Use once the deployment needs repeatable infrastructure. Start with a small environment you can recreate."
+  },
+  {
+    "id": "R-book-effective-python",
+    "title": "Effective Python, 3rd Edition",
+    "url": "https://www.informit.com/store/effective-python-125-specific-ways-to-write-better-9780138172183",
+    "domain": "Python engineering",
+    "topics": [
+      "Python",
+      "Testing",
+      "Type annotations"
+    ],
+    "milestone_ids": [
+      "M1"
+    ],
+    "format": "book",
+    "priority": "high",
+    "authors": [
+      "Brett Slatkin"
+    ],
+    "publication_year": 2024,
+    "reading_note": "Use selected items to improve P1 interfaces, error handling, and tests."
+  },
+  {
+    "id": "R-book-probabilistic-machine-learning",
+    "title": "Probabilistic Machine Learning: An Introduction",
+    "url": "https://mitpress.mit.edu/9780262046824/probabilistic-machine-learning/",
+    "domain": "Mathematics",
+    "topics": [
+      "Probability",
+      "Statistical inference",
+      "Optimization"
+    ],
+    "milestone_ids": [
+      "M2",
+      "M3"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "Kevin P. Murphy"
+    ],
+    "publication_year": 2022,
+    "reading_note": "Use as a reference for probability and inference when deriving or checking an estimator."
+  },
+  {
+    "id": "R-book-statistical-learning-python",
+    "title": "An Introduction to Statistical Learning with Applications in Python",
+    "url": "https://link.springer.com/book/10.1007/978-3-031-38747-0",
+    "domain": "Machine learning",
+    "topics": [
+      "Regression",
+      "Resampling",
+      "Evaluation"
+    ],
+    "milestone_ids": [
+      "M2",
+      "M3"
+    ],
+    "format": "book",
+    "priority": "high",
+    "authors": [
+      "Gareth James",
+      "Daniela Witten",
+      "Trevor Hastie",
+      "Robert Tibshirani",
+      "Jonathan Taylor"
+    ],
+    "publication_year": 2023,
+    "reading_note": "Work the regression and resampling material alongside P1 and document a held-out comparison."
+  },
+  {
+    "id": "R-book-hands-on-ml-pytorch",
+    "title": "Hands-On Machine Learning with Scikit-Learn and PyTorch",
+    "url": "https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972/",
+    "domain": "Machine learning",
+    "topics": [
+      "Scikit-learn",
+      "PyTorch",
+      "Modeling",
+      "Evaluation"
+    ],
+    "milestone_ids": [
+      "M3",
+      "M4"
+    ],
+    "format": "book",
+    "priority": "high",
+    "authors": [
+      "Aurélien Géron"
+    ],
+    "publication_year": 2025,
+    "reading_note": "Use as the modern practical model reference alongside the existing code repository for the earlier edition."
+  },
+  {
+    "id": "R-book-deep-learning-bishop",
+    "title": "Deep Learning: Foundations and Concepts",
+    "url": "https://link.springer.com/book/10.1007/978-3-031-45468-4",
+    "domain": "Deep learning",
+    "topics": [
+      "Neural networks",
+      "Optimization",
+      "Transformers"
+    ],
+    "milestone_ids": [
+      "M2",
+      "M4"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "Christopher M. Bishop",
+      "Hugh Bishop"
+    ],
+    "publication_year": 2024,
+    "reading_note": "Use to explain the objective, architecture, and optimization decisions in a small training experiment."
+  },
+  {
+    "id": "R-book-build-large-language-model",
+    "title": "Build a Large Language Model (From Scratch)",
+    "url": "https://www.manning.com/books/build-a-large-language-model-from-scratch",
+    "domain": "Deep learning",
+    "topics": [
+      "PyTorch",
+      "Tokenization",
+      "Attention",
+      "Training"
+    ],
+    "milestone_ids": [
+      "M4",
+      "M6"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "Sebastian Raschka"
+    ],
+    "publication_year": 2024,
+    "reading_note": "Use for P3 when reproducing a small tokenizer, causal transformer, and documented training run."
+  },
+  {
+    "id": "R-book-designing-data-intensive-applications",
+    "title": "Designing Data-Intensive Applications, 2nd Edition",
+    "url": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/",
+    "domain": "Data engineering",
+    "topics": [
+      "Data storage",
+      "Reliable systems",
+      "Data pipelines"
+    ],
+    "milestone_ids": [
+      "M5",
+      "M7"
+    ],
+    "format": "book",
+    "priority": "high",
+    "authors": [
+      "Martin Kleppmann",
+      "Chris Riccomini"
+    ],
+    "publication_year": 2026,
+    "reading_note": "Read selectively to explain when the project needs a database, index, batch process, or reliability guarantee."
+  },
+  {
+    "id": "R-book-fundamentals-software-architecture",
+    "title": "Fundamentals of Software Architecture, 2nd Edition",
+    "url": "https://www.oreilly.com/library/view/fundamentals-of-software/9781098175504/",
+    "domain": "Backend engineering",
+    "topics": [
+      "System design",
+      "Architecture trade-offs",
+      "Modularity"
+    ],
+    "milestone_ids": [
+      "M5",
+      "M8"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "Mark Richards",
+      "Neal Ford"
+    ],
+    "publication_year": 2025,
+    "reading_note": "Turn a service boundary or architecture trade-off into a short design record."
+  },
+  {
+    "id": "R-book-build-ai-agent",
+    "title": "Build an AI Agent (From Scratch)",
+    "url": "https://www.manning.com/books/build-an-ai-agent-from-scratch",
+    "domain": "Generative AI",
+    "topics": [
+      "Agents",
+      "Tool calling",
+      "Agent evaluation"
+    ],
+    "milestone_ids": [
+      "M6",
+      "M8"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "Jungjun Hur",
+      "Younghee Song"
+    ],
+    "publication_year": 2026,
+    "reading_note": "Use when a bounded workflow needs tools or state. It is a useful follow-on for P5."
+  },
+  {
+    "id": "R-book-observability-engineering",
+    "title": "Observability Engineering, 2nd Edition",
+    "url": "https://www.oreilly.com/library/view/observability-engineering-2nd/9781098179915/",
+    "domain": "MLOps",
+    "topics": [
+      "Tracing",
+      "Debugging",
+      "Observability"
+    ],
+    "milestone_ids": [
+      "M5",
+      "M7",
+      "M8"
+    ],
+    "format": "book",
+    "priority": "high",
+    "authors": [
+      "Charity Majors",
+      "Liz Fong-Jones",
+      "George Miranda"
+    ],
+    "publication_year": 2026,
+    "reading_note": "Apply structured telemetry to P4 and use a trace to explain one retrieval or model failure."
+  },
+  {
+    "id": "R-book-ml-platform-engineering",
+    "title": "Machine Learning Platform Engineering",
+    "url": "https://www.manning.com/books/machine-learning-platform-engineering",
+    "domain": "MLOps",
+    "topics": [
+      "Release automation",
+      "Infrastructure",
+      "Model operations"
+    ],
+    "milestone_ids": [
+      "M7"
+    ],
+    "format": "book",
+    "priority": "medium",
+    "authors": [
+      "Benjamin Tan Wei Hao",
+      "Shanoop Padmanabhan",
+      "Varun Mallya"
+    ],
+    "publication_year": 2026,
+    "reading_note": "Read after a first deployment. Compare a manual release with a repeatable paved path for a team."
+  },
+  {
+    "id": "R-book-building-reliable-ai-systems",
+    "title": "Building Reliable AI Systems",
+    "url": "https://www.manning.com/books/building-reliable-ai-systems",
+    "domain": "AI engineering",
+    "topics": [
+      "Reliability",
+      "Evaluation",
+      "Governance",
+      "Deployment"
+    ],
+    "milestone_ids": [
+      "M6",
+      "M7",
+      "M8"
+    ],
+    "format": "book",
+    "priority": "high",
+    "authors": [
+      "Rush Shahani"
+    ],
+    "publication_year": 2026,
+    "reading_note": "Use its reliability perspective for a case study that connects a failure, a measured result, and a release decision."
+  },
+  {
+    "id": "R-roadmap-sh-ai-engineer",
+    "title": "Roadmap.sh AI Engineer Roadmap",
+    "url": "https://roadmap.sh/ai-engineer",
+    "domain": "AI engineering",
+    "topics": [
+      "Model APIs",
+      "Context design",
+      "Evaluation",
+      "Observability"
+    ],
+    "milestone_ids": [
+      "M5",
+      "M6",
+      "M7",
+      "M8"
+    ],
+    "format": "documentation",
+    "priority": "medium",
+    "reading_note": "Use as an applied AI topic reference alongside the roadmap’s competency and evidence requirements."
   }
 ]
