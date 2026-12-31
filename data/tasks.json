@@ -54,14 +54,14 @@
       "T-prepare-scientific-corpus"
     ],
     "acceptance_criteria": [
-      "A versioned set separates development and held-out cases, documents the rubric, and states release thresholds."
+      "A versioned evaluation defines development cases for tuning and candidate selection, freezes a separate held-out set for the final comparison and release checks, and documents the rubric and thresholds."
     ],
     "created_on": "2026-12-29"
   },
   {
     "id": "T-compare-retrieval-baselines",
     "title": "Compare retrieval on the same questions",
-    "description": "Measure keyword retrieval and one candidate using the same labeled questions.",
+    "description": "Use the development set to tune and select a retrieval approach against the keyword baseline.",
     "status": "queued",
     "priority": "high",
     "milestone_id": "M6",
@@ -74,7 +74,7 @@
       "T-define-grounded-evaluation"
     ],
     "acceptance_criteria": [
-      "Report recall at a stated cutoff, one retrieval failure, and the evidence for the selected approach."
+      "Report development-set recall at a stated cutoff, one retrieval failure, and the evidence for the selected approach."
     ],
     "created_on": "2026-12-29"
   },
@@ -102,7 +102,7 @@
   {
     "id": "T-measure-grounded-answers",
     "title": "Measure response quality, latency, and cost",
-    "description": "Run the held-out evaluation and a small release regression suite.",
+    "description": "Compare the keyword baseline and fixed candidate on the held-out set, check the release thresholds, and run a small release regression suite.",
     "status": "queued",
     "priority": "high",
     "milestone_id": "M6",
@@ -182,7 +182,7 @@
     "id": "T-configure-uv",
     "title": "Configure uv",
     "description": "Define project metadata and a reproducible Python environment.",
-    "status": "backlog",
+    "status": "queued",
     "priority": "medium",
     "milestone_id": "M1",
     "competency_ids": [
@@ -258,7 +258,7 @@
     "id": "T-package-layout",
     "title": "Establish a src-based package layout",
     "description": "Create an installable Python package under src/.",
-    "status": "backlog",
+    "status": "queued",
     "priority": "medium",
     "milestone_id": "M1",
     "competency_ids": [
