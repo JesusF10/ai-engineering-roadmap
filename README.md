@@ -2,6 +2,38 @@
 
 A competency-driven learning roadmap, journal, and portfolio for applied AI engineering. Zola renders the static site from version-controlled Markdown and JSON. The Rust CLI validates learning records before the site builds.
 
+## Start here
+
+Check [current focus](data/focus.json) or run `cargo run --locked --bin journey -- status` to see the active milestone, project, and tasks ready to start. The [reading guide](content/resources/reading-guide.md) pairs milestones with books and practice ideas. The [Roadmap.sh companion](content/resources/roadmap-sh.md) suggests topics to revisit while working on projects.
+
+## What the roadmap covers
+
+Each milestone defines objectives, prerequisites, and completion criteria. Tasks make the work actionable, and evidence such as tests, evaluation reports, or deployed artifacts supports competency progress. The roadmap moves at the pace of demonstrated work, with no fixed schedule.
+
+| Milestone | Focus |
+| --- | --- |
+| M1 · Python & Software Engineering | Typed, modular Python, packaging, and reproducible tests |
+| M2 · Mathematics & Statistical Learning | Loss functions, gradients, numerical behavior, and generalization |
+| M3 · Classical Machine Learning | Baselines, held-out evaluation, model comparisons, and error analysis |
+| M4 · Deep Learning | Neural network training, optimization, and failure analysis |
+| M5 · Backend Engineering & System Design | Validated inference APIs, service tests, and deployment |
+| M6 · Generative AI & LLM Engineering | Retrieval, grounded responses, and evaluation |
+| M7 · AI Infrastructure & MLOps | Automated delivery, monitoring, cost measurement, and rollback |
+| M8 · Professional AI Systems | Requirements, architecture trade-offs, and an evidence-backed case study |
+
+## Key files
+
+| Path | What to find there |
+| --- | --- |
+| [`data/focus.json`](data/focus.json) | Current milestone, parallel review, project, and objective |
+| [`data/milestones.json`](data/milestones.json) and [`data/competencies.json`](data/competencies.json) | Roadmap structure, milestone completion criteria, and individual skill statuses |
+| [`data/tasks.json`](data/tasks.json) | Work queue, dependencies, acceptance criteria, and task completion records |
+| [`data/projects.json`](data/projects.json) and [`content/projects/`](content/projects/) | Portfolio specifications, deliverables, and project-specific evidence requirements |
+| [`data/evidence.json`](data/evidence.json) | Links to artifacts that support recorded progress |
+| [`data/resources.json`](data/resources.json) | Books and other resources linked to roadmap topics |
+| [`content/journal/`](content/journal/) and [`content/knowledge/`](content/knowledge/) | Dated learning check-ins and technical reference notes |
+| [`AGENTS.md`](AGENTS.md) and [`DEVELOPMET.md`](DEVELOPMET.md) | Repository maintenance, local checks, and deployment workflow |
+
 ## Local development
 
 Use stable Rust with Cargo, Node.js 22 or later with npm, and Zola 0.22.1. See the [Zola release](https://github.com/getzola/zola/releases/tag/v0.22.1) for binaries.
@@ -29,8 +61,7 @@ The production build validates records, generates `data/generated/analytics.json
 | --- | --- |
 | `crates/core/` | Typed records, file loading, and validation |
 | `crates/cli/` | The `journey` command |
-| `data/` | Milestones, competencies, tasks, projects, resources, evidence, and current focus |
-| `content/` and `templates/` | Markdown pages and Zola templates |
+| `templates/` and `zola.toml` | Zola page layouts and site configuration |
 | `assets/` | Tailwind CSS and TypeScript sources |
 
 Learning statuses live in `data/`. Keep IDs stable and record progress only when there is supporting evidence. Journal entries use `content/journal/YYYY-MM-DD.md` with TOML front matter. Build outputs and compiled assets are generated locally.
@@ -68,7 +99,7 @@ The Analytics page shows demonstrated competencies, project deliverables, comple
 
 Use the Tasks page to filter by status, priority, milestone, or project. The URL carries the selected filters so the view can be reopened or shared. Task and project links lead back to their related records on the site.
 
-Use the [reading guide](content/resources/reading-guide.md) to choose books by milestone. The Knowledge base supports book notes linked to their sources, competencies, and projects.
+The Knowledge base supports book notes linked to their sources, competencies, and projects.
 
 ## Project specifications
 
