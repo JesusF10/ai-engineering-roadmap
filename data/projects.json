@@ -51,7 +51,7 @@
       }
     ],
     "completion_criteria": [
-      "Record release thresholds before selecting the candidate. Run the baseline and candidate on the same held-out answerable and unanswerable questions.",
+      "Record release thresholds before selecting the candidate on the development set. Run the baseline and fixed candidate on the same held-out answerable and unanswerable questions for the final comparison and release checks.",
       "Report recall at a stated cutoff, citation correctness, abstention behavior, p95 latency, and cost per query. Include dataset size, workload, model and corpus versions, and at least one failure case.",
       "A clean environment can ingest the corpus and reproduce the evaluation. Pull requests run a small regression suite that fails if a required check regresses.",
       "A deployed version responds to sample requests, keeps credentials outside source control, and has a tested rollback path. The case study links to verifiable artifacts from the separate implementation repository."

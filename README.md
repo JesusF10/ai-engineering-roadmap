@@ -78,7 +78,7 @@ Attach submitted evidence to the matching requirement with `evidence_ids`. The s
 
 Use a public HTTP(S) URL for external evidence or a content reference such as `@/projects/P4.md#first-release-scope` for an artifact on this site.
 
-P4 is the first deployed case study. Start by choosing a narrow scientific workflow and an authorized corpus, then define the evaluation before implementing it. Keep P1 to one tested estimator for parallel practice. P3 covers deeper model training as a separate learning track.
+P4 is the first case study planned for deployment. Start by preparing a versioned corpus manifest for the two photoelectric-effect sources in the [P4 specification](content/projects/P4.md#candidate-corpus). Record source URLs, revisions, attribution, any adaptations, and stable passage IDs. Use the corpus to define the evaluation before tuning retrieval. Keep P1 to one tested estimator for parallel practice. P3 covers deeper model training as a separate learning track.
 
 Develop each implementation in its own GitHub repository, which may be under a different account. Choose the implementation name when you create that repository. Add `repository_url` to the specification once the repository exists.
 

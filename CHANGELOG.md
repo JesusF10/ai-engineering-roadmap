@@ -28,3 +28,4 @@
 - Prioritized a deployed scientific retrieval and evaluation case study, with a single-estimator Python package for parallel practice.
 - Queued follow-up tasks now appear in the overview and CLI when their dependencies are complete.
 - Reviewed the first P4 planning evidence and clarified how to measure release latency and model cost.
+- Queued the P1 environment and package setup tasks and clarified how P4 uses development and held-out evaluations.
